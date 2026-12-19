@@ -29553,10 +29553,13 @@ void ReportMsResolveCheck(const HostSurface *surface, const std::vector<u32> &dr
             "at most; {} changes of colour along the rows", differ, drawn.size(), surface->width, surface->height,
             uint32_t(surface->samples), most, colours);
 }
+// vigilante8-nx (2026-12-19): 'color_scale' and 'biased': a resolve with an exponent bias into a face other than 0 (V8's
+// 512x512 RGBA16F reflection cube, bias -5) is drawn here with its scale on every back end; it was copied without the
+// bias, its faces 1-5 32 times too bright (the white sky and glowing cars).
 bool DrawResolveLayerCopyLocked(HostSurface *surface, HostTexture *dest, uint32_t slice, const plume::RenderRect &rect,
-                                uint32_t host_x, uint32_t host_y) {
+                                uint32_t host_x, uint32_t host_y, float color_scale = 1.0f, bool biased = false) {
   static const bool on = REXCVAR_GET(pgr3_resolve_layer_draw);
-  if (!on || !IsDeko3DSw() || banjo::renut_gpu::g_ab_off_plain == 401)  // A/B 401: copied in the off half
+  if (!biased && (!on || !IsDeko3DSw() || banjo::renut_gpu::g_ab_off_plain == 401))  // A/B 401: copied in the off half
     return false;
   auto &s = State();
   if (!s.resolve_copy_ps || surface->samples != plume::RenderSampleCount::COUNT_1 || !dest->texture ||
@@ -29594,7 +29597,7 @@ bool DrawResolveLayerCopyLocked(HostSurface *surface, HostTexture *dest, uint32_
   if (source_slot == kInvalidDescriptor)
     return false;
   TransitionSurfaceLocked(surface, plume::RenderTextureLayout::SHADER_READ);
-  if (!DrawCopyFromSlotLocked(source_slot, dest, rect, host_x, host_y, 1.0f, nullptr,
+  if (!DrawCopyFromSlotLocked(source_slot, dest, rect, host_x, host_y, color_scale, nullptr,
                               dest->stacked_layer_framebuffers[slice].get()))
     return false;
   ++g_pgr3_layer_draws;
@@ -31449,9 +31452,11 @@ static void ResolveTargetsLockedImpl(const u32 *targets, u32 flags, const ClearR
         if (exp_bias != 0) {
           static uint32_t logged = 0;
           if (logged++ < 4)
-            RGPU_INFO("[renut] resolve of {}x{} with exponent bias {} (times {}; blur_renut_resolve_exp_bias){}",
+            RGPU_INFO("[renut] resolve of {}x{} with exponent bias {} (times {}; blur_renut_resolve_exp_bias){} "
+                      "(vigilante8-nx: slice {} z {} level {} msaa {} fused {} format {} into {:08X})",
                       surface->width, surface->height, exp_bias, exp_scale,
-                      grid_alias || biased_slot != kInvalidDescriptor ? "" : ": not drawable here, copied without it");
+                      grid_alias || biased_slot != kInvalidDescriptor ? "" : ": not drawable here, copied without it",
+                      slice, z, dest_level, multisampled, fused_from != nullptr, u32(surface->format), dest_texture_va);
         }
         if (dest_level != 0 && dest_level < dest->mip_levels && dest->extra_levels == 0 && !multisampled &&
             !fused_from && exp_bias == 0 && slice == 0 && z == 0 && dest->host_format == surface->format &&
@@ -31477,6 +31482,13 @@ static void ResolveTargetsLockedImpl(const u32 *targets, u32 flags, const ClearR
         } else if (biased_slot != kInvalidDescriptor &&
                    DrawCopyFromSlotLocked(biased_slot, dest, rect, host_x, host_y, exp_scale)) {
           // blur-nx (2026-11-10, port 76; its key 219): drawn with the bias (into the destination's own format)
+        } else if (exp_bias != 0 && !multisampled && !grid_alias && !fused_from && slice != 0 && z == 0 &&
+                   dest_level == 0 && DrawResolveLayerCopyLocked(surface, dest, slice, rect, host_x, host_y, exp_scale, true)) {
+          // vigilante8-nx (2026-12-19): a cube face other than 0, drawn into the face with the bias
+          static uint32_t logged = 0;
+          if (logged++ < 2)
+            RGPU_INFO("[renut] resolve with exponent bias {} into face {} of {:08X} drawn with it (vigilante8-nx)", exp_bias,
+                      slice, dest_texture_va);
         } else if (dest->host_format != surface->format) {
           // blur-nx (2026-11-10, port 76; its key 212: blur_renut_resolve_keep_dest): a destination kept in another format
           // (ResolveTarget): its part written by a draw that converts.
