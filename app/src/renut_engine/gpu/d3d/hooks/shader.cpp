@@ -1185,8 +1185,8 @@ BANJO_RENUT_UNHOOKED_HOOK(sub_8263FBD0, D3DVertexShader_Bind_hook);  // D3DVerte
 // at 0x8213E9E8: its one caller 0x82129190 makes a declaration, binds it and releases it; the body reads the
 // declaration's highest stream at r5 + 28 and the strides from r6 (Port 173's note). Unhooked, the original patched
 // the vertex fetches into the shader object, which here is a Renut record: it overwrote the record's entry pointer
-// and the mission start crashed (found with v8_watch.cpp and the guest's back chain). Kept out of
-// tools/v8_hook_rewrite.py's name map on purpose (no D3D name in this line's comments).
+// and the mission start crashed (found with v8_watch.cpp and the guest's back chain). In tools/renut_hook_map_v8.txt
+// as raw:8213E9E8 (no D3D name in this line's comments, so the rewrite tool keys it by address).
 BANJO_RENUT_HOOK(sub_8213E9E8, D3DVertexShader_Bind_flags_hook);  // vigilante8-nx: the five-argument Bind
 BANJO_RENUT_HOOK(sub_82133BB8, XGRegisterVertexShader_hook);  // XGRegisterVertexShader  // Katamari sub_824D4838; vigilante8-nx: size 62 = table
 BANJO_RENUT_UNHOOKED_HOOK(sub_826375A0, XGRegisterPixelShader_hook);  // XGRegisterPixelShader  // Katamari sub_826375A0; vigilante8-nx: not in the V8 map
