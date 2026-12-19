@@ -1,0 +1,71 @@
+# ============================================================
+# NADA DO JOGO NO GIT. Cada pessoa gera isto da propria copia.
+# ============================================================
+
+# Arquivos do jogo e pacotes da Xbox Live (STFS/LIVE/CON, sem extensao no console)
+*.xex
+*.xexp
+default.xex
+*.iso
+*.god
+*.stfs
+jogo-original/
+extraido/
+**/extraido/
+584108A8/
+000D0000/
+000B0000/
+# Pacotes de dados do jogo (formato do Vigilante 8 Arcade)
+*.ib
+*.ibz
+ArcadeInfo.xml
+Achvmt_*.png
+Rating_*.png
+assets/
+app/assets/
+game/
+gamefiles/
+
+# C++ gerado pela recompilacao (ReXGlue) a partir do default.xex
+/generated/
+app/generated/*
+!app/generated/rexglue.cmake
+ppc_recomp*
+ppc_func_mapping*
+*_recomp.*.cpp
+
+# Shaders, caches e indices gerados a partir dos dados do jogo
+shaders/generated/
+*.dksh
+*.ucode
+*.mesp
+*.mesp.idx
+deko3d_shaders*.bin
+pipeline_list*.bin
+vfs_index*.bin
+
+# Builds e pacotes binarios (contem o codigo do jogo recompilado)
+build/
+build-*/
+out/
+app/out/
+dist/
+*.nro
+*.nso
+*.nacp
+*.elf
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+
+# Ferramentas, logs e temporarios
+logs/
+*.log
+__pycache__/
+.vs/
+.vscode/
+.cache/
+.DS_Store
+Thumbs.db
