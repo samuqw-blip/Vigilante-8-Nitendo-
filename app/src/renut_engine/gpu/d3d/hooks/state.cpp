@@ -63,6 +63,7 @@ REXCVAR_DEFINE_BOOL(dmc_end_vertices_flush, true, "Banjo/Enhancements",
 
 using namespace renut::gpu;
 
+u32 textureTools_BindTarget(u32 pTexture);  // vigilante8-nx (2026-12-19): a replaced texture's header copy
 void textureTools_Handle(uint32_t pTexture);  // vigilante8-nx (2026-12-19): texture_tools.cpp (dump / replacement)
 namespace {
 
@@ -284,6 +285,16 @@ void D3DDevice_EndIndexedVertices_hook(u32 device) {
     FlushDeferredVertices(device);
 }
 
+// vigilante8-nx (2026-12-19): D3D's SetTexture, given a replaced texture's header copy (texture_tools.cpp: the
+// replacement's fetch constant; the game's own header keeps the original's size, which its 2D code reads); the device's
+// texture slot then names the texture itself, for its fences.
+static void V8SetTexture(native::Device d, u32 sampler, u32 texture) {
+  const u32 bind = textureTools_BindTarget(texture);
+  native::SetTexture(d, sampler, bind);
+  if (bind != texture && d && sampler < 26)
+    d.SetW(native::off::Textures + sampler * 4, texture);
+}
+
 // void D3DDevice_SetTexture(D3DDevice*, DWORD Sampler, D3DBaseTexture*,
 //     UINT64 PendingMask3) [0x821FE558]; the mask is the sampler's fetch
 // constant bit, which the port derives from Sampler.
@@ -296,7 +307,7 @@ void D3DDevice_SetTexture_hook(u32 device, u32 sampler, u32 texture) {
     if (d)
       native::g_touch[d.slot].chunks = 0;
     const uint64_t t0 = h50::Ticks();
-    native::SetTexture(d, sampler, texture);
+    V8SetTexture(d, sampler, texture);
     h50::Add(h50::kTextureTicks, h50::Ticks() - t0);
     h50::Add(h50::kTextureCalls);
     if (d) {
@@ -306,7 +317,7 @@ void D3DDevice_SetTexture_hook(u32 device, u32 sampler, u32 texture) {
     }
     return;
   }
-  native::SetTexture(native::DeviceAt(device), sampler, texture);
+  V8SetTexture(native::DeviceAt(device), sampler, texture);
 }
 
 // void D3DDevice_SetStreamSource(D3DDevice*, UINT StreamNumber, D3DVertexBuffer*,

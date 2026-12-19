@@ -215,6 +215,17 @@ struct TextureWatch {
 std::unordered_map<uint64_t, TextureWatch> g_watched;
 std::unordered_set<uint64_t> g_dumped;
 std::unordered_map<uint32_t, uint64_t> g_patched;
+// vigilante8-nx (2026-12-19): a replaced texture keeps its own header; D3D binds a copy of it (BindCopy, guest memory
+// of its own, written once) that holds the replacement's fetch constant. The game reads its textures' headers (a
+// sprite's size in texels from the header's width): with the replacement's size in the header itself, 2D pieces drawn
+// from a 2x texture came out twice as large. Swapping the header's words around each bind instead cost 60 -> 10 fps
+// (a write into the header's page on every bind). original: the header's fetch words (raw, big-endian) as replaced.
+struct HeaderSwap {
+	uint32_t original[6];
+	uint32_t copy;
+};
+std::unordered_map<uint32_t, HeaderSwap> g_swaps;
+constexpr uint32_t kHeaderCopyBytes = 0x40;  // the D3DBaseTexture header: common part + the fetch constant at 0x1C
 std::unordered_map<uint64_t, std::filesystem::path> g_replacements;
 std::string g_scannedPacks;
 bool g_replacementsScanned = false;
@@ -709,6 +720,17 @@ void handleTexture(uint32_t pTexture)
 	uint32_t* fetchWords =
 		memory->TranslateVirtual<uint32_t*>(pTexture + kFetchConstantOffset);
 
+	if (replacing) {
+		std::lock_guard<std::mutex> lock(g_mutex);
+		auto swap = g_swaps.find(pTexture);
+		if (swap != g_swaps.end()) {
+			if (std::memcmp(fetchWords, swap->second.original, sizeof(swap->second.original)) == 0) return;
+			// The game put another texture in this header: forget the replacement, look at it afresh.
+			g_swaps.erase(swap);
+			g_patched.erase(pTexture);
+		}
+	}
+
 	uint32_t words[6];
 	for (int i = 0; i < 6; ++i) {
 		words[i] = RENUT_BSWAP32(fetchWords[i]);
@@ -913,6 +935,8 @@ void handleTexture(uint32_t pTexture)
 		return;
 	}
 
+	uint32_t originalWords[6];
+	std::memcpy(originalWords, fetchWords, sizeof(originalWords));
 	if (!applyReplacement(fetchWords, fetch, replacementInfo, replacementLevels)) {
 		RNUT_ERROR("texture replace: failed to apply {}", replacementPath.filename().string());
 		return;
@@ -921,6 +945,21 @@ void handleTexture(uint32_t pTexture)
 	{
 		std::lock_guard<std::mutex> lock(g_mutex);
 		g_patched.emplace(pTexture, hash);
+	}
+	{
+		// The copy D3D binds: the header with the replacement's fetch words; the header gets its own back.
+		const uint32_t copy = memory->SystemHeapAlloc(kHeaderCopyBytes, 16, 0);
+		if (copy) {
+			std::memcpy(memory->TranslateVirtual<uint8_t*>(copy), memory->TranslateVirtual<uint8_t*>(pTexture),
+				kHeaderCopyBytes);
+			std::memcpy(fetchWords, originalWords, sizeof(originalWords));
+			std::lock_guard<std::mutex> lock(g_mutex);
+			HeaderSwap& swap = g_swaps[pTexture];
+			std::memcpy(swap.original, originalWords, sizeof(originalWords));
+			swap.copy = copy;
+		} else {
+			RNUT_WARN("texture replace: no guest memory for a header copy: the header itself keeps the replacement");
+		}
 	}
 
 	RNUT_INFO("texture replace: {} -> {}x{} {}, {} level(s)",
@@ -935,6 +974,16 @@ void handleTexture(uint32_t pTexture)
 void textureTools_Handle(uint32_t pTexture)
 {
 	handleTexture(pTexture);
+}
+
+// vigilante8-nx (2026-12-19): what D3D's SetTexture binds for a texture: the copy of its header that holds its
+// replacement (g_swaps), or the texture itself.
+uint32_t textureTools_BindTarget(uint32_t pTexture)
+{
+	if (!pTexture || !REXCVAR_GET(replace_textures)) return pTexture;
+	std::lock_guard<std::mutex> lock(g_mutex);
+	auto swap = g_swaps.find(pTexture);
+	return swap != g_swaps.end() ? swap->second.copy : pTexture;
 }
 
 void textureTools_SetTexture_hook(PPCRegister& r5)
