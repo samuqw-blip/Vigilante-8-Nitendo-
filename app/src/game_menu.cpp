@@ -675,6 +675,18 @@ std::vector<Setting> MakeSettings(const std::string& file) {
     SplitRow(s, "banjo_renut_smaa", banjo::renut_gpu::SmaaPerMode(), mode);
     SplitRow(s, "msaa_level", banjo::renut_gpu::MsaaPerMode(), mode);
   }
+  // vigilante8-nx (2026-12-19, the user: "Coloca também FOV nas configurações gráficas" / "Até 105"): the horizontal
+  // field of view (v8_fov, gpu/d3d/hooks/v8_fov.cpp), live. 90 is the game's own.
+  if (rex::cvar::GetFlagInfo("v8_fov")) {
+    Setting x;
+    x.label = "FOV";
+    x.key = "v8_fov";
+    x.help = "Campo de visao horizontal / horizontal field of view. 90: o do jogo original / the game's own.";
+    x.choices = {C("90", "90", "90"), C("95", "95", "95"), C("100", "100", "100"), C("105", "105", "105")};
+    x.default_choice = 0;
+    x.always_in_file = false;
+    s.push_back(std::move(x));
+  }
   // blur-nx (2026-11-18, the user: "make 4 core mode an option ... on by default and a warning that it is highly
   // reccomended to be left on").
   add(T_FOURCORE, "four_core_mode", true, on_off(), 0, Tr(H_FOURCORE));

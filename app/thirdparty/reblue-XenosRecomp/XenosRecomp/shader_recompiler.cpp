@@ -4364,6 +4364,9 @@ void ShaderRecompiler::recompile(const uint8_t* shaderData, const std::string_vi
                         out += "\t\tfloat2 pixel = oPos.xy * g_ScreenScale + g_ScreenOffset * oPos.w;\n";
                         out += "\t\toPos.xy = pixel * float2(2.0, -2.0) / g_ViewportSize + float2(-1.0, 1.0) * oPos.w;\n";
                         out += "\t}\n";
+                        // vigilante8-nx (2026-12-19): the field of view setting (g_FovScale, shader_common.h): a perspective
+                        // vertex's (w != 1; the HUD's are 1) clip x and y scaled about the view's centre, after the clip plane.
+                        out += "\telse if (g_FovScale != 0.0 && oPos.w != 1.0)\n\t\toPos.xy *= 1.0 + g_FovScale;\n";
                         // sasrt-nx (2026-10-20): a backwards depth range done in the shader (g_DepthRemap, shader_common.h): the
                         // host viewport spans 0-1 and z * x + w * y is the guest's depth.
                         out += "\tif (g_DepthRemap.x != 0.0)\n\t\toPos.z = oPos.z * g_DepthRemap.x + oPos.w * g_DepthRemap.y;\n";

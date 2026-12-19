@@ -235,7 +235,7 @@
 #ifdef __spirv__
 
 // banjo-nx: 16-byte vectors of SharedConstants (render/draw.h, kSharedConstantsUboBytes / 16).
-#define RENUT_SHARED_VECTORS 97  // banjo-nx (2026-10-19): 1360 bytes, with g_PixelOrigin; halo3-nx: 1488, the loop constants; renut-ultimate: 1552, the user clip planes
+#define RENUT_SHARED_VECTORS 98  // vigilante8-nx (2026-12-19): 1568 bytes, + g_FovScale; was 97  // banjo-nx (2026-10-19): 1360 bytes, with g_PixelOrigin; halo3-nx: 1488, the loop constants; renut-ultimate: 1552, the user clip planes
 
 #ifndef BANJO_DEKO3D  // banjo-nx: the deko3d build has no push constants and no 64-bit addresses
 struct PushConstants
@@ -299,6 +299,8 @@ struct RenutUboShared { uint4 v[RENUT_SHARED_VECTORS]; };
 // 1504 (sasrt-nx, 2026-10-20; 1352 there): a viewport whose depth range runs backwards (MinZ 1, MaxZ 0), which D3D12 cannot
 // take: the host viewport then spans 0-1 and the position's z becomes z * x + w * y, the guest's depth itself (x = 0: off).
 #define g_DepthRemap               RENUT_SHARED_FLOAT2(1504)
+// 1552 (vigilante8-nx, 2026-12-19): the field of view setting: a perspective vertex's clip x and y times 1 + this (0: none).
+#define g_FovScale                 RENUT_SHARED_FLOAT(1552)
 // 1336: host pixels per guest pixel on each axis (the render targets are that multiple of their
 // guest size; g_ViewportSize and the screen-space values are in guest pixels).
 #define g_ResolutionScale          RENUT_SHARED_FLOAT(1336)

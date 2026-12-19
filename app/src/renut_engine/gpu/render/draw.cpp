@@ -108,6 +108,12 @@ extern "C" char *fake_heap_end;  // libnx: the end of the malloc heap
 #include "renut_engine/gpu/banjo_renut_record.h"  // banjo-nx (package 28b)
 #include <rex/cvar.h>
 #include <rex/filesystem.h>  // port 794: GetExecutableFolder (the draw census beside the NRO)
+namespace renut::gpu {  // vigilante8-nx (2026-12-19): d3d/hooks/v8_fov.cpp
+float V8FovScale();
+void V8FovNoteShadowPass();
+bool V8FovProbeActive();
+void V8FovProbe(const float (*c)[4], uint32_t target_width, uint32_t target_height);
+}  // namespace renut::gpu
 // asura-nx (v1.0.2): a whole depth clear to 1.0 clears only the box drawn since the last one, and a whole float-only
 // depth resolve into a texture of the same size draws only the union of the last two boxes (shadow maps). NOT exact: a
 // depth write outside the tracked paths, or a write to the resolve texture by another path, is missed. asura-nx sets it
@@ -907,6 +913,9 @@ struct SharedConstants {
   // to 1552: the 16-byte tail. ssasr-nx (2026-12-01): [1] (1516, v[94].w) is -FLT_MAX in every draw (kNegFltMax: the
   // Xenos clamps' lower bound read as it is, tools/deko3d_glsl_opt.py pass fltneg); banjo-nx's tile twins use [0], [2-9].
   float pad_1512[10];
+  // 1552, vigilante8-nx (2026-12-19): g_FovScale (shader_common.h): the clip-space x and y of a perspective vertex
+  // (w != 1) times 1 + this, 0 for none: the field of view setting (v8_fov, ViewportState::fov_scale); [1-3] unused.
+  float fov_scale[4];
 };
 static_assert(offsetof(SharedConstants, sampler_indices) == 384);
 static_assert(offsetof(SharedConstants, booleans) == 512);
@@ -927,7 +936,8 @@ static_assert(offsetof(SharedConstants, pixel_origin) == 1344);
 static_assert(offsetof(SharedConstants, loop_constants) == 1360);
 static_assert(offsetof(SharedConstants, user_clip_planes) == 1488);
 static_assert(offsetof(SharedConstants, depth_remap) == 1504);
-static_assert(sizeof(SharedConstants) == 1552);
+static_assert(offsetof(SharedConstants, fov_scale) == 1552);
+static_assert(sizeof(SharedConstants) == 1568);
 static_assert(sizeof(SharedConstants) == kSharedConstantsUboBytes);
 
 // The guest D3DDevice a draw reads its state from: the live device, or a
@@ -4807,6 +4817,8 @@ struct ViewportState {
   float screen_offset[2] = {0.0f, 0.0f};
   // sasrt-nx (2026-10-20): SharedConstants::depth_remap (g_DepthRemap): a backwards depth range's scale and offset, 0 for none.
   float depth_remap[2] = {0.0f, 0.0f};
+  // vigilante8-nx (2026-12-19): SharedConstants::fov_scale; [0] set for the main view's viewports (V8FovScale).
+  float fov_scale[4] = {0.0f, 0.0f, 0.0f, 0.0f};
   // Guest pixels (Renut upstream 574b488): the pixel position (VPOS) the GPU gives the pixel shader is in the
   // coordinates of the EDRAM it renders to. While tiling that is one tile, and N&B adds the tile's corner back from a
   // per-tile constant (the deferred shadow pass, vs_f6965212d74a7552 / ps_d86a35e4f2b956b3: c0.x = 384 in the lower
@@ -4864,7 +4876,27 @@ ViewportState ComputeViewportSlow(const GuestDevice &device, const Targets &t);
 // reads is the same: the device words (VteControl, the six viewport values, ModeControl, WindowOffset, the window
 // scissor, 0x29C0), the predicated tile (worked out first: it reads the replay's predication and the tiles), the
 // targets' sizes and scale, and the half-pixel switch.
+ViewportState ComputeViewportMemo(const GuestDevice &device, const Targets &t);
+
+// vigilante8-nx (2026-12-19): the field of view setting (V8FovScale, d3d/hooks/v8_fov.cpp) on top of the memo below
+// (which keys only what ComputeViewportSlow reads): the main view of a gameplay frame only. A square target of 1024 or
+// more is the shadow map, drawn only in gameplay (the menus have none: their 3D stays as the game drew it); the main
+// view is a 16:9 viewport at least 640 guest pixels wide (the reflection's cube faces are square, the HUD's vertices
+// have w 1 and the shader leaves those).
 ViewportState ComputeViewport(const GuestDevice &device, const Targets &t) {
+  ViewportState vs = ComputeViewportMemo(device, t);
+  const uint32_t gw = t.guest_width ? t.guest_width : t.width, gh = t.guest_height ? t.guest_height : t.height;
+  if (gw == gh && gw >= 1024)
+    V8FovNoteShadowPass();
+  if (!vs.screen_space) {
+    const float vw = vs.guest_size[0], vh = vs.guest_size[1];
+    if (vw >= 640.0f && vh > 0.0f && std::fabs(vw / vh - 16.0f / 9.0f) < 0.08f)
+      vs.fov_scale[0] = V8FovScale();
+  }
+  return vs;
+}
+
+ViewportState ComputeViewportMemo(const GuestDevice &device, const Targets &t) {
   const d3d::Device &dev = device.dev();
   const d3d::ValuesPacket &v = dev.m_ValuesPacket;
   ClearRect tile{};
@@ -5181,6 +5213,17 @@ struct FloatConstants {
     return state + offset + r * 16;
   }
 };
+
+// vigilante8-nx (2026-12-19): the vertex constants as host floats for the field-of-view probe (v8_fov.cpp).
+[[gnu::noinline]] static void V8FovProbeConstants(const FloatConstants &vs) {
+  float c[256][4];
+  for (u32 r = 0; r < 256; ++r) {
+    const u8 *b = vs.Register(r);
+    for (u32 k = 0; k < 4; ++k)
+      c[r][k] = std::bit_cast<float>((u32(b[k * 4]) << 24) | (u32(b[k * 4 + 1]) << 16) | (u32(b[k * 4 + 2]) << 8) | b[k * 4 + 3]);
+  }
+  V8FovProbe(c, 0, 0);
+}
 
 FloatConstants DrawFloatConstants(const u8 *state, const ReplayConstants *replay, bool pixel) {
   FloatConstants c;
@@ -19334,6 +19377,7 @@ int FastDrawLocked(const u8 *device_state, const DrawCall &call, const ReplayCon
     SetShared(sc, sc.screen_scale, viewport.screen_scale);
     SetShared(sc, sc.screen_offset, viewport.screen_offset);
     SetShared(sc, sc.depth_remap, viewport.depth_remap);  // sasrt-nx (2026-10-29): g_DepthRemap, as DrawStateLocked
+    SetShared(sc, sc.fov_scale, viewport.fov_scale);  // vigilante8-nx (2026-12-19): g_FovScale
     SetShared(sc, sc.viewport_size, viewport.guest_size);
     SetShared(sc, sc.pixel_origin, viewport.pixel_origin);
     if (targets_changed) {  // with the targets (DrawStateLocked sets them at every draw)
@@ -19580,6 +19624,8 @@ int FastDrawLocked(const u8 *device_state, const DrawCall &call, const ReplayCon
   }
   uint64_t steady_sub_t7 = steady_on ? SteadyTicks() : 0;  // renut_steady_census: float constants
   const FloatConstants vs_constants = DrawFloatConstants(device_state, replay, false);
+  if (V8FovProbeActive()) [[unlikely]]  // vigilante8-nx (2026-12-19): diagnostic (d3d/hooks/v8_fov.cpp)
+    V8FovProbeConstants(vs_constants);
 #if defined(PLUME_DEKO3D)
   g_diag_draw_no_ps = !ps;  // banjo-nx (2026-10-28, diagnostic)
   PushFloatConstants(cmd, vs_constants, vs_used, g_bound.pushed_vs, vs->entry, g_pushed_buffers.address,
@@ -21812,7 +21858,8 @@ bool TileTwinPrepareLocked(const GuestDevice &device, const DrawCall &call, cons
       viewport.screen_space != vb.screen_space ||
       std::memcmp(viewport.screen_scale, vb.screen_scale, sizeof(vb.screen_scale)) != 0 ||
       std::memcmp(viewport.screen_offset, vb.screen_offset, sizeof(vb.screen_offset)) != 0 ||
-      std::memcmp(viewport.depth_remap, vb.depth_remap, sizeof(vb.depth_remap)) != 0)
+      std::memcmp(viewport.depth_remap, vb.depth_remap, sizeof(vb.depth_remap)) != 0 ||
+      viewport.fov_scale[0] != vb.fov_scale[0])
     return refuse(8, 0);
   const plume::RenderRect &sa = viewport.scissor, &sb = vb.scissor;
   if (sa.left != sb.left || sa.right != sb.right || sa.bottom != sb.top || sa.top >= sa.bottom ||
@@ -24249,6 +24296,8 @@ bool DrawStateLockedInner(const u8 *device_state, const DrawCall &call, const Re
   // Earlier memexport results reach guest memory before this draw reads them
   // (WaitForExportsLocked may submit the list: before anything is recorded).
   const FloatConstants vs_constants = DrawFloatConstants(device_state, replay, false);
+  if (V8FovProbeActive()) [[unlikely]]  // vigilante8-nx (2026-12-19): diagnostic (d3d/hooks/v8_fov.cpp)
+    V8FovProbeConstants(vs_constants);
   const FloatConstants ps_constants = DrawFloatConstants(device_state, replay, true);
   // banjo-nx (2026-10-19, render-thread proposal 4): the draw's memexport streams, gathered once here (they were
   // gathered for each pass of the loop below and again for the draw: the same constants each time).
@@ -24827,6 +24876,7 @@ bool DrawStateLockedInner(const u8 *device_state, const DrawCall &call, const Re
   SetShared(sc, sc.screen_scale, viewport.screen_scale);
   SetShared(sc, sc.screen_offset, viewport.screen_offset);
   SetShared(sc, sc.depth_remap, viewport.depth_remap);  // sasrt-nx: g_DepthRemap
+  SetShared(sc, sc.fov_scale, viewport.fov_scale);  // vigilante8-nx (2026-12-19): g_FovScale
   SetShared(sc, sc.viewport_size, viewport.guest_size);
   SetShared(sc, sc.resolution_scale, targets.scale.Factor());
   SetShared(sc, sc.pad_1352[1], std::bit_cast<float>(InternalHeightsWord()));  // banjo-nx (2026-10-21): the shaders' codes 4 and 6
