@@ -656,7 +656,7 @@ void D3DDevice_SetPixelShader_hook(u32 device, u32 shader) {
 
 BANJO_RENUT_HOOK(sub_82134848, D3DDevice_DrawVertices_hook);  // D3DDevice_DrawVertices  // Katamari sub_824D9D08; vigilante8-nx: hand: 252 insns (tables 250, 251); Keflings DrawVertices -> DrawIndexedVertices 0x3F0, here too
 BANJO_RENUT_HOOK(sub_82134C38, D3DDevice_DrawIndexedVertices_hook);  // D3DDevice_DrawIndexedVertices  // Katamari sub_824DA0F0; vigilante8-nx: hand: DrawVertices + 0x3F0 as in Keflings; 276 insns (table 278)
-BANJO_RENUT_UNHOOKED_HOOK(sub_824DA9C0, D3DDevice_DrawIndexedTessellatedVertices_hook);  // D3DDevice_DrawIndexedTessellatedVertices  // Katamari sub_824DA9C0; vigilante8-nx: not in the V8 map
+BANJO_RENUT_HOOK(sub_82135088, D3DDevice_DrawIndexedTessellatedVertices_hook);  // D3DDevice_DrawIndexedTessellatedVertices  // Katamari sub_824DA9C0; vigilante8-nx: hand: 376 insns (tables 374); (device, primitive, base, start, count): its only caller 820D3E28 sets the declaration, stream and indices, then calls it with r4 = 18. Unhooked, its own flush read the renderer's shader record as the game's: the crash starting a mission (2026-12-19)
 BANJO_RENUT_HOOK(sub_82134800, D3DDevice_DrawVerticesUP_hook);  // D3DDevice_DrawVerticesUP  // Katamari sub_824D9758; vigilante8-nx: size 18 = table
 BANJO_RENUT_UNHOOKED_HOOK(sub_8263F2B8, D3DDevice_DrawIndexedVerticesUP_hook);  // D3DDevice_DrawIndexedVerticesUP  // Katamari sub_8263F2B8; vigilante8-nx: not placed: candidates 82134D68(-) 821354C8(-), table sizes -, leads -
 BANJO_RENUT_HOOK(sub_82134358, D3DDevice_BeginVertices_hook);  // D3DDevice_BeginVertices  // Katamari sub_824D92B8; vigilante8-nx: hand: calls the same state flushes as the draws; 294 insns (table 296)

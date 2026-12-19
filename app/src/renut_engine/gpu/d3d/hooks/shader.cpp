@@ -257,6 +257,8 @@ void ForgetShader(u32 shader_va) {
 
 namespace renut::gpu {
 
+bool V8WatchWrite(void *address, int slot);  // vigilante8-nx (2026-12-19): v8_watch.cpp, a diagnostic; no caller now (the mission-start crash it found is fixed by the Bind hook below)
+
 // banjo-nx (2026-10-23, render-thread round): the lines FindShaderLocked will read for the next draw's shader, fetched
 // a draw ahead (command_buffers.cpp Replay): the memo set, or with the shader the last one, its record and entry.
 // Prefetches only: the memo is not reordered.
@@ -465,9 +467,20 @@ const VertexDeclarationRecord *ShaderFetchDeclarationLocked(ShaderRecord &vs) {
   // shader's own declaration instead of the game ending.
   if (vs.kind != RecordKind::VertexShader || (vs.entry && vs.entry != FindShaderEntry(vs.hash))) [[unlikely]] {
     static std::atomic<u32> bad{0};
-    if (bad.fetch_add(1, std::memory_order_relaxed) < 16)
-      RGPU_WARN("[v8] vertex shader record {} (va {:08X}, kind {}, hash {:016X}) is not a live shader: its fetch "
-                "declaration skipped", static_cast<const void *>(&vs), vs.self_va, u32(vs.kind), vs.hash);
+    if (bad.fetch_add(1, std::memory_order_relaxed) < 16) {
+      // Still registered (a write into a live record) or not (freed and its memory reused: a stale pointer)?
+      RecordKind registered{};
+      const bool live = records::Lookup(vs.self_va, &registered);
+      const auto *b = reinterpret_cast<const u8 *>(&vs);
+      std::string hex;
+      for (u32 i = 0; i < 64; ++i)
+        hex += fmt::format("{:02X}{}", b[i], (i % 8) == 7 ? " " : "");
+      RGPU_WARN("[v8] vertex shader record {} (va {:08X}, kind {}, hash {:016X}, entry {}, cache entry {}) is not a "
+                "live shader: registered {} (kind {}); first 64 bytes {}; its fetch declaration skipped",
+                static_cast<const void *>(&vs), vs.self_va, u32(vs.kind), vs.hash,
+                static_cast<const void *>(vs.entry), static_cast<const void *>(FindShaderEntry(vs.hash)), live,
+                u32(registered), hex);
+    }
     return nullptr;
   }
   vs.fetch_declaration_built = true;
@@ -618,6 +631,13 @@ void DestroyVertexDeclarationRecord(VertexDeclarationRecord *declaration) {
 void DestroyShaderRecord(ShaderRecord *shader) {
   if (!shader)
     return;
+  {  // vigilante8-nx (2026-12-19): which records go, to match a stale one the draws meet ([v8] lines)
+    static std::atomic<u32> destroyed{0};
+    const u32 n = destroyed.fetch_add(1, std::memory_order_relaxed);
+    if (n < 400)
+      RGPU_INFO("[v8] shader record destroyed: va {:08X}, kind {}, hash {:016X} (#{})", shader->self_va,
+                u32(shader->kind), shader->hash, n + 1);
+  }
   // Pipelines built from it keep their own compiled copy; only the module goes.
   {
     auto &s = State();
@@ -1161,5 +1181,12 @@ BANJO_RENUT_HOOK(sub_82134218, D3DDevice_CreateVertexShader_hook);  // D3DDevice
 BANJO_RENUT_HOOK(sub_82134108, D3DDevice_CreatePixelShader_hook);  // D3DDevice_CreatePixelShader  // Katamari sub_824D6010; vigilante8-nx: hand: 68 insns = table; CreateVertexShader at +0x110 as in Keflings
 BANJO_RENUT_HOOK(sub_82133F88, D3DDevice_CreateVertexDeclaration_hook);  // D3DDevice_CreateVertexDeclaration  // Katamari sub_824D4C50; vigilante8-nx: size 33 = table
 BANJO_RENUT_UNHOOKED_HOOK(sub_8263FBD0, D3DVertexShader_Bind_hook);  // D3DVertexShader_Bind  // Katamari sub_8263FBD0; vigilante8-nx: not in the V8 map
+// vigilante8-nx (2026-12-19): this game's Bind is the five-argument form (shader, flags, declaration, strides, index),
+// at 0x8213E9E8: its one caller 0x82129190 makes a declaration, binds it and releases it; the body reads the
+// declaration's highest stream at r5 + 28 and the strides from r6 (Port 173's note). Unhooked, the original patched
+// the vertex fetches into the shader object, which here is a Renut record: it overwrote the record's entry pointer
+// and the mission start crashed (found with v8_watch.cpp and the guest's back chain). Kept out of
+// tools/v8_hook_rewrite.py's name map on purpose (no D3D name in this line's comments).
+BANJO_RENUT_HOOK(sub_8213E9E8, D3DVertexShader_Bind_flags_hook);  // vigilante8-nx: the five-argument Bind
 BANJO_RENUT_HOOK(sub_82133BB8, XGRegisterVertexShader_hook);  // XGRegisterVertexShader  // Katamari sub_824D4838; vigilante8-nx: size 62 = table
 BANJO_RENUT_UNHOOKED_HOOK(sub_826375A0, XGRegisterPixelShader_hook);  // XGRegisterPixelShader  // Katamari sub_826375A0; vigilante8-nx: not in the V8 map

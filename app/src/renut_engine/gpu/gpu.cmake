@@ -281,6 +281,7 @@ function(renut_gpu_setup TARGET)
         ${RENUT_GPU_DIR}/d3d/hooks/resource.cpp
         ${RENUT_GPU_DIR}/d3d/hooks/shader.cpp
         ${RENUT_GPU_DIR}/d3d/hooks/state.cpp
+        ${RENUT_GPU_DIR}/d3d/hooks/v8_watch.cpp  # vigilante8-nx (2026-12-19): diagnostic data watch
         # Guest-side records, command buffers and callbacks.
         ${RENUT_GPU_DIR}/guest/callbacks.cpp
         ${RENUT_GPU_DIR}/guest/command_buffers.cpp

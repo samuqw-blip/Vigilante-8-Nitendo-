@@ -18584,6 +18584,16 @@ int FastDrawLocked(const u8 *device_state, const DrawCall &call, const ReplayCon
       }
     }
   }
+  // vigilante8-nx (2026-12-19): starting a mission crashed reading a vertex shader record whose entry pointer was garbage
+  // (d3d/hooks/shader.cpp's [v8] lines say whether the record was freed). Such a draw goes the slow way, which looks
+  // the shader up again, instead of reading through it.
+  if (shaders_changed && vs && vs->entry && vs->entry != FindShaderEntry(vs->hash)) [[unlikely]] {
+    static std::atomic<u32> bad{0};
+    if (bad.fetch_add(1, std::memory_order_relaxed) < 16)
+      RGPU_WARN("[v8] draw: vertex shader record {} (va {:08X}, hash {:016X}) has a bad entry; from a packet {}",
+                static_cast<const void *>(vs), vs->self_va, vs->hash, pk != nullptr);
+    return FastMiss(kFastShaders);
+  }
   // The declaration as DrawStateLocked finds it: the device's, else the one D3DVertexShader_Bind bound to the shader,
   // else the shader's own fetches', else none; again when the shaders or the device's word changed.
   const u32 *shader_strides = f.shader_strides;  // null for a device declaration

@@ -46,3 +46,5 @@ D3DLineTexture_LockRect                 -         the 6534 lead 82323D00 lies ou
 # Hooks the base binds that keflings-nx does not list:
 D3DDevice_SetPWLGamma                   8213BBA0  the second gamma setter InitializePresentationParameters calls (N&B's order); 52 insns (table 49); ResetAllState - 0xD0
 D3DDevice_GetStreamSource               8213B930  directly after SetStreamSource; reads the stream slots (lwzx) and writes the three out pointers
+D3DDevice_DrawIndexedTessellatedVertices 82135088  376 insns (tables 374); (device, primitive, base, start, count): its only caller 820D3E28 sets the declaration, stream and indices, then calls it with r4 = 18. Unhooked, its own flush read the renderer's shader record as the game's: the crash starting a mission (2026-12-19)
+raw:8213E9E8                            8213E9E8  the five-argument Bind (shader, flags, decl, strides, index): its one caller 82129190 makes a declaration, binds it, releases it; reads decl+28 and the strides; unhooked it overwrote the shader record (the mission-start crash, 2026-12-19, v8_watch + guest back chain)
