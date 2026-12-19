@@ -14,6 +14,7 @@
  * instead. Neither takes State().mutex here.
  */
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cmath>
 #include <cstring>
@@ -70,6 +71,23 @@ constexpr u32 kE_OUTOFMEMORY = 0x8007000Eu;
 constexpr u32 kFullViewport = 0x820087D0;  // katamari-nx: 0x82001744->0x820FAEB4; vigilante8-nx: 2.0.7645 0x820087D0 (D3DVIEWPORT9 {0, 0, 0xFFFF, 0xFFFF, 0.0, 1.0}: the only copy in the image, after the format table)
 // D3DRS_HIZWRITEENABLE's index in the render state table.
 constexpr u32 kRenderStateHiZWriteEnable = 97;
+
+// vigilante8-nx (2026-12-19): which colours the game clears with, once each (the night sky of the oil fields is one
+// flat colour, 62/44/36: a clear's?). A diagnostic for the sky mod (FILA R3).
+void V8NoteClearColor(const char *who, u32 flags, const float *c) {
+  static std::mutex mutex;
+  static std::vector<std::array<u32, 5>> seen;
+  const std::array<u32, 5> key{flags, std::bit_cast<u32>(c[0]), std::bit_cast<u32>(c[1]), std::bit_cast<u32>(c[2]),
+                               std::bit_cast<u32>(c[3])};
+  {
+    std::lock_guard lock(mutex);
+    if (seen.size() >= 64 || std::find(seen.begin(), seen.end(), key) != seen.end())
+      return;
+    seen.push_back(key);
+  }
+  RGPU_INFO("[v8] clear {} flags {:#x} colour {:.4f} {:.4f} {:.4f} {:.4f} (x255: {} {} {})", who, flags, c[0], c[1],
+            c[2], c[3], int(c[0] * 255 + 0.5f), int(c[1] * 255 + 0.5f), int(c[2] * 255 + 0.5f));
+}
 
 // Guest memory Begin*Vertices hands out; the game writes one draw's vertices
 // into it before its next D3D call. One per device, as devices record on
@@ -300,6 +318,8 @@ void Resolve(u32 device, u32 flags, const ClearRect *rect, u32 dest_texture, i32
              u32 clear_stencil, u32 parameters) {
   float color[4] = {0, 0, 0, 0};
   const bool has_color = color_va && ReadVector4(color_va, color);
+  if (has_color && (flags & 0x3))  // a resolve that clears the colour too
+    V8NoteClearColor("Resolve", flags, color);
   // Port 618 (f3-nx v1.0.1, f3_resolve_lock_readback): the destination noted here, on the game's thread, when the resolve
   // is issued: the render thread's note comes after the work queued before it, so a lock right after the resolve found
   // the texture not noted yet (three saves of four in F3NX's logs). Nothing while the key is off.
@@ -326,6 +346,7 @@ void D3DDevice_ClearF_hook(u32 device, u32 flags, u32 rect_va, u32 color_va, dou
   float color[4] = {0, 0, 0, 0};  // unk_82001160 without one
   if (color_va)
     ReadVector4(color_va, color);
+  V8NoteClearColor("ClearF", flags, color);
   Clear(device, flags, has_rect ? &rect : nullptr, color, float(z), stencil, false);
 }
 
@@ -341,6 +362,7 @@ void D3DDevice_Clear_hook(u32 device, u32 count, u32 rects_va, u32 flags, u32 co
   };
   const float color[4] = {channel(color_argb >> 16), channel(color_argb >> 8),
                           channel(color_argb), channel(color_argb >> 24)};
+  V8NoteClearColor("Clear", flags, color);
   if (!rects_va) {
     Clear(device, flags, nullptr, color, float(z), stencil, false);
     return;
@@ -457,6 +479,7 @@ static void BeginTilingImpl(u32 device, u32 count, u32 rects_va, u32 color_va, u
     float color[4] = {0, 0, 0, 0};
     if (color_va)
       ReadVector4(color_va, color);
+    V8NoteClearColor("BeginTiling", 0x3F, color);
     Clear(device, 0x3F, &rect, color, clear_z, clear_stencil, true);
     native::SetViewport(d, viewport[0], viewport[1], viewport[2], viewport[3], viewport[4],
                         viewport[5]);
