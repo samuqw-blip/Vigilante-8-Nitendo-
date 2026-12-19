@@ -92,6 +92,11 @@ u32 StoredSlices(const TextureFetch &fetch) {
   if (fetch.Dimension() != TextureDimension::Cube && !fetch.Stacked())
     return 1;
   const u32 slices = (fetch.dword[2] >> 26) + 1;
+  // vigilante8-nx (2026-12-19): one slice is a plain 2D texture that a tfetch3D made stacked (draw.cpp SampleAsStacked,
+  // banjo_renut_fetch3d_on_2d): its levels are a 2D texture's, one slice each. Aligned to 4, every mip was read 4 times
+  // too far on (V8's dust and smoke particles: squares of noise).
+  if (fetch.Stacked() && slices == 1)
+    return 1;
   return fetch.Stacked() ? AlignMask(slices, 4) : slices;
 }
 
