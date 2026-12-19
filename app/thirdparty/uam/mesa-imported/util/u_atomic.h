@@ -109,6 +109,8 @@
 #define WIN32_LEAN_AND_MEAN 1
 #endif
 #include <windows.h>
+#undef near /* vigilante8-nx: windows.h's, a variable name in nv50_ir */
+#undef far
 #include <intrin.h>
 #include <assert.h>
 
