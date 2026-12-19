@@ -1,0 +1,443 @@
+# vigilante8-nx (2026-12-19): tradução PT-BR de data/Text_ENG.ibz (tools/v8_text.py build).
+# Formato: LOCAL texto  (LOCAL = posição do ponteiro no arquivo, de `v8_text.py dump`).
+#          LOCAL @antigo@novo  troca só um trecho (os créditos mantêm os nomes).
+# Códigos \xNN (cores, ícones, marcadores) e \n ficam como no original. Só texto nosso aqui: nada do jogo.
+# Menus curtos evitam ã/õ (a fonte do jogo não tem essas letras; sem --til viram a/o).
+
+# --- Botões e menus ---
+005D4 aceitar
+005F4 escolher
+00614 voltar
+00634 sortear
+00658 continuar
+0067C buscar de novo
+0069C sair
+006BC repetir
+006DC comprar!
+006FC ver placar online
+00728 ver cartão do jogador
+00750 expulsar jogador
+00774 ver tela de vitória
+007A0 SIM
+007BC NÃO
+007D8 Um Jogador
+00800 Campanha
+00820 Escolha a Campanha
+00848 Biografia:
+00868 CAMPANHA VENCIDA
+00890 Batalha Rápida
+008B8 Escolha a Batalha
+008E0 Batalha Livre
+00908 Montar Batalha
+00934 Passeio Livre
+0095C Montar Passeio Livre
+0098C Multijogador
+009B0 Tela Dividida: Mata-Mata
+009E0 Tela Dividida: Equipe Co-op
+00A10 Entre na conta para participar . . .
+00A48 Montar 2-4 Jogadores
+00A7C Montar Robôs
+00AA4 Preciso do Jogador 1 para cuidar desta parte . . .
+00AEC Escolha inválida! Todos os carros estão na mesma equipe. São precisas pelo menos duas equipes diferentes...
+00B68 Partida de Jogadores Xbox LIVE
+00B98 Partida Ranqueada Xbox LIVE
+00BC8 Partida Rápida: Mata-Mata
+00BF8 Partida Rápida: Equipe Co-op
+00C28 Partida Personalizada
+00C50 Procurar
+00C74 Entrar em Batalha Online
+00CA0 Entrar em Partida de Jogadores
+00CD4 Entrar em Partida Ranqueada
+00D08 Criar Partida
+00D30 Regras da Batalha
+00D58 Montar Batalha Online
+00D88 Montar Partida de Jogadores
+00DC0 Montar Partida Ranqueada
+00DF8 Sala Online
+00E20 Sala da Partida de Jogadores
+00E4C Sala da Partida Ranqueada
+00E78 Sair do Jogo
+00E9C Pausado
+00EBC Placar da Batalha
+00EE4 Iniciando Sessões Online
+00F18 Iniciando Partida de Jogadores . . .
+00F58 Iniciando Partida Ranqueada . . .
+00F98 Placares
+00FC0 Conquistas
+00FE8 Ajuda e Ajustes
+01010 Liberar Jogo Completo
+0103C Voltar ao Arcade
+01068 Baixar Conteúdo
+01094 Continuar Jogo
+010B8 Sair do Jogo
+010DC História
+01100 Como Jogar
+01124 Controles
+01148 Ajustes
+0116C Créditos
+0118C Dicas
+011AC Você compra, sim?
+011D4 Arena:
+011F4 Dificuldade:
+01218 Cor do Carro:
+0123C Modo:
+0125C Equipe:
+0127C Controles:
+012A0 Tipo:
+012C0 Destruições:
+012E8 Vagas Públicas:
+01310 Vagas Privadas:
+01338 Artefatos Alienígenas:
+01364 Volume da Música:
+0138C Efeitos Sonoros:
+013B4 Música:
+013D4 Vibração:
+013F8 Chat de Voz:
+0141C Placares
+01444 Período:
+01468 Critério:
+0148C Força + Sucata
+014B8 força + sucata
+014E4 Aceleração
+0150C aceleração
+01534 Velocidade Máxima
+01558 velocidade máxima
+0157C Fuga do Radar
+015A4 fuga do radar
+015CC CHEFE
+015EC Vigilantes
+01610 Coyotes
+01630 Andarilhos
+01654 'Y' o Alienígena
+0167C FAZENDA
+016A0 REPRESA HOOVER
+016C4 CAMPO DE PETRÓLEO
+016E8 ESTAÇÃO DE ESQUI
+0170C CRATERA DO METEORO
+01734 GARAGEM
+01754 PISTA DE MANOBRAS
+01778 FÁCIL
+01798 MÉDIO
+017B8 DIFÍCIL
+017D8 EQUIPE
+017F8 CONTRA
+01814 DESLIGADO
+01838 Clássico
+01858 Local
+01878 Pública
+01898 Privada
+018B8 Pronto
+018D8 BLOQUEADO
+018F8 LIBERADO
+0191C CONQUISTADO
+01940 LAYOUT A
+01964 LAYOUT B
+01988 V8 CLÁSSICO
+019AC Aleatório
+019CC Tema V8
+019F0 V8 Disco
+01A14 V8 Punk
+01A34 V8 Metal
+01A58 V8 Rock
+01A78 V8 Funk
+01A98 DESL.
+01AB4 LIG.
+01AD0 QUALQUER
+01AEC QUALQUER
+01B08 TODOS
+01B24 SÓ EQUIPE
+01B48 MATA-MATA
+01B6C EQUIPE CO-OP
+01B90 *Pacote High Octane
+
+# --- Avisos ---
+01BBC Atenção!
+01BDC Tem certeza de que quer sair desta partida?  Todo o progresso não salvo será perdido.
+01C44 Tem certeza de que quer expulsar este jogador?
+01C88 saiu, desconectou a conta ou perdeu a conexão...
+01CCC ENTRANDO NA PARTIDA...
+01CF4 Esta sessão de jogo não está mais disponível.
+01D38 Nenhuma partida encontrada.  Buscar de novo?
+01D70 Este jogo exige um conteúdo que você não tem. Você pode baixá-lo pelo menu principal ou pelo Xbox LIVE Arcade.
+01E00 Não dá para escolher este carro. Outros jogadores nesta sala não têm este pacote de conteúdo.
+01E74 Sua conexão de rede caiu
+01EB4 Este recurso não está na versão de teste. Liberar o jogo completo?
+01F10 Este perfil não tem permissão para jogar partidas multijogador no Xbox LIVE
+01F78 Um perfil de jogador saiu da conta; voltando ao menu principal.
+01FC8 Você foi desconectado do Xbox LIVE. Voltando ao menu principal.
+02020 Um pacote de conteúdo parece danificado ou ilegível. Voltando ao menu principal.
+02084 Falha ao gravar o perfil. Seu progresso não será salvo. Verifique seu dispositivo de armazenamento...
+02100 Um pacote de conteúdo parece danificado ou ilegível. Baixe o pacote de conteúdo de novo.
+02174 O dispositivo de armazenamento foi removido ou arquivos foram danificados.  O jogo não pode continuar.  Você voltará ao Xbox LIVE Arcade.
+
+# --- Placares online ---
+02220 TIPO
+02240 ARENA
+02260 MODO
+02280 JOGADORES
+022A0 VAGAS
+022C0 DESTRUIÇÕES
+022E0 Classificação Geral
+02308 Meus Amigos
+0232C Minha Pontuação
+02350 GERAL
+02370 MEUS AMIGOS
+02394 MINHA PONTUAÇÃO
+023B8 SEMPRE
+023DC SEMANA PASSADA
+02400 MÊS PASSADO
+02424 Multijogador: Partida de Jogadores
+02458 Multijogador: Partida Ranqueada
+0248C RANKING TRUESKILL
+024B4 BATALHA 1J
+024D8 POSIÇÃO
+024F8 GAMERTAG
+0251C VITÓRIAS
+02538 DESTRUÍDOS
+0255C ARRASADOS
+0257C VITÓRIAS
+0259C DERROTAS
+025BC TRUESKILL\x99
+025E0 JOGOS
+02600 Aguarde . . .
+0262C Nenhum registro
+02650 entrar na batalha
+02674 PROCURANDO PARTIDAS...
+026A4 Iniciando o Jogo . . .
+
+# --- Placar da batalha e HUD ---
+026D0 %s\n\n\x01\xA0n-\x06Duração da Batalha:\x02 \x01$\x1E\x12%02i:%02i\n\x01\xA0n-\x06Derrotados:\x02 \x01$\x1E\x12%i Carros\n\x01\xA0n-\x06Tempo Médio/Carro:\x02 \x01$\x1E\x12%02i:%02i%s\n\n\x01dxK\x06Whammies:\x02 \x01$\x1E\x12%i\n\x01dxK\x06Carros Arrasados:\x02 \x01$\x1E\x12%i\n\x01dxK\x06Pontos de Sucata:\x02 \x01$\x1E\x12%i  (%i / 200)
+027B0 \x01dxKVITÓRIA DA PESADA!
+027DC \x01\xA0n-DERROTA INESPERADA!
+02820 FOGUETES!
+02824 MÍSSEIS!
+02828 CANHÃO!
+0282C MORTEIRO!
+02830 MINAS!
+02834 ARMA ESPECIAL!
+02838 MULTIPLICADOR!
+0283C ESCUDO!
+02840 FUGA DO RADAR!
+02844 CONSERTADO!
+02848 PONTO DE SUCATA!
+0284C ARTEFATO ALIENÍGENA!
+028EC SEM ARMAS...
+02914 POUCA FORÇA...
+0293C ATAQUE BANZAI!!!
+02968 %dX  WHAMMY!
+02990 %s ARRASADO!
+029B4 %s Detonado\nAcabe com ele!
+029E4 %s DESTRUÍDO!
+02A0C Destruído por %s!
+02A38 PÓS-COMBUSTOR
+02A5C ISCA HALO
+02A80 PATRIOTA
+02AA0 PAPA-LÉGUAS
+02AC4 ESTOURO DA BOIADA
+02AE8 CHIFRUDO
+02B0C MINA ABRAÇO DE URSO
+02B34 MINA FLUTUANTE
+02B58 CANTEIRO DE CACTOS
+02B80 VIRA-TARTARUGA
+02BA8 FURA-PNEU
+02BCC INCENDIÁRIO
+02BF0 SOCA-VACA
+02C14 RICOCHETE
+02C38 CHUMBO GROSSO
+02C5C MOTOR MORREU!
+02C80 Aperte o ACELERADOR sem parar para religar!
+02CB4 PEGUE A SUCATA!
+02CE0 BATALHA PERDIDA!
+02D08 BATALHA VENCIDA!
+02D2C CAMPANHA CONCLUÍDA!
+02D58 BATALHA CONTRA O CHEFE: %s!
+02D84 Voltando em %i segundos . . .
+02DBC ©2008 Activision Publishing, Inc. Activision e Vigilante 8 são marcas registradas da Activision Publishing, Inc. Todos os direitos reservados.
+
+# --- Frases da tela de título ---
+02E74 "Não é o V8 do seu pai!"
+02E78 "Nenhuma roda ficou parada!"
+02E7C "Refeito do eixo para cima!"
+02E80 "De volta a pedidos!"
+02E84 "Com esplendor de nova geração!"
+02E88 "Liso como uma curva spline!"
+02E8C "Nostalgia garantida!"
+02E90 "Caos em escala gigante!"
+02E94 "Agora totalmente online!"
+02E98 "Reimaginado do zero!"
+02E9C "Edição de 10 anos!"
+
+# --- Créditos: só os títulos (os nomes ficam como no jogo) ---
+02FD8 @DESIGNED & DEVELOPED BY ISOPOD LABS@CRIADO E DESENVOLVIDO POR ISOPOD LABS
+02FD8 @\nSPECIAL THANKS\n@\nAGRADECIMENTOS ESPECIAIS\n
+02FD8 @The Original Vigilantes@Os Vigilantes Originais
+02FD8 @Our Families & Friends!@Nossas Famílias e Amigos!
+02FD8 @CONTRACTORS@COLABORADORES
+02FD8 @ADDITIONAL DESIGN, WRITING, TUNING@DESIGN, TEXTO E AJUSTES ADICIONAIS
+02FD8 @ADDITIONAL VEHICLES@VEÍCULOS ADICIONAIS
+02FD8 @\nDIALOG\n@\nDIÁLOGOS\n
+02FD8 @USER INTERFACE GRAPHICS@GRÁFICOS DA INTERFACE
+02FD8 @\nMUSIC\n@\nMÚSICA\n
+02FD8 @SOUND EFFECTS@EFEITOS SONOROS
+02FD8 @VOICE CASTING & DIRECTION@ESCALAÇÃO E DIREÇÃO DE VOZES
+02FD8 @VOICE ACTORS@DUBLADORES
+02FD8 @V8ARCADE.COM WEBSITE@SITE V8ARCADE.COM
+02FD8 @FUN TESTING@TESTES DE DIVERSÃO
+02FD8 @HIDDEN VEHICLE DESIGN@DESIGN DO VEÍCULO SECRETO
+02FD8 @ART INTERNS@ESTAGIÁRIOS DE ARTE
+02FD8 @ADDITIONAL INTERNS@ESTAGIÁRIOS ADICIONAIS
+02FD8 @DISTRIBUTED BY ACTIVISION@DISTRIBUÍDO PELA ACTIVISION
+02FD8 @Q U A L I T Y   A S S U R A N C E@C O N T R O L E   D E   Q U A L I D A D E
+02FD8 @P R O D U C T I O N   M A N A G E M E N T@G E R Ê N C I A   D E   P R O D U Ç Ã O
+02FD8 @L O C A L I Z A T I O N S@L O C A L I Z A Ç Ã O
+02FD8 @N E W  F R A N C H I S E   &   B U S I N E S S   D E V E L O P M E N T@N O V A S   F R A N Q U I A S   E   N E G Ó C I O S
+02FD8 @P U B L I C I T Y@D I V U L G A Ç Ã O
+02FD8 @S P E C I A L   T H A N K S@A G R A D E C I M E N T O S
+02FD8 @, and Will Kassoy@ e Will Kassoy
+02FD8 @Thank you for playing!@Obrigado por jogar!
+
+# --- Carro secreto (balão) ---
+03C1C Me vença para liberar . . .\n\x01ey1UM CARRO SECRETO!\x15\n
+03C60 Me vença para liberar . . .\n\x01ey1UM CARRO SECRETO!\x15
+03CA4 Me vença para liberar . . .\n\x01ey1UM CARRO SECRETO!\x15
+03CE8 Me vença para liberar . . .\n\x01ey1UM CARRO SECRETO!\x15
+03D2C Me vença para liberar . . .\n\x01ey1UM CARRO SECRETO!\x15
+03D70 Me vença para liberar . . .\n\x01ey1UM CARRO SECRETO!\x15
+03DB4 Me vença para liberar . . .\n\x01ey1UM CARRO SECRETO!\x15
+03DF8 Me vença para liberar . . .\n\x01ey1UM CARRO SECRETO!\x15
+
+# --- Convoy ---
+03E3C Um velho e justo fazendeiro do Novo México, Convoy roda com seu caminhão pelas estradas do sul desde que se aposentou, em 1969. Quando a violência explodiu pelo sudoeste, ele fez justiça com as próprias mãos e deu a partida no movimento Vigilante . . .\n\x01\x8AT5ARMA ESPECIAL: \x15Trovão Rolante\n\x01ey1FRASE FAVORITA: \x15"Olho por olho, dente por dente!"
+03FB0 DOR DE GASES
+03FD4 Convoy, o herói do trabalhador, está no rastro de Sid Burn, o terrorista mais famoso do mundo. Ao saber que os Coyotes se reúnem perto da cratera do meteoro para recrutar gente, Convoy se decepciona ao encontrar só um baixinho se exibindo no deserto . . .
+04110 DESVIO NO LATICÍNIO
+04138 Depois de esmagar o pequeno Boog, Convoy pega a rodovia para interceptar Sid nos campos de petróleo. No caminho, atende ao pedido de socorro de um fazendeiro: parece que uns comparsas de Sid querem se servir de leite e mel. Hoje não!
+04260 O INFERNO DE BURN
+04284 Nas grandes planícies do sul, Convoy enfim encontra Sid cara a cara. O piromaníaco espertalhão resolve combater fogo com fogo e contrata os caminhoneiros e motoristas de ônibus mais cruéis e sem escrúpulos que o dinheiro pode comprar. O calor aumentou!
+04384 EPÍLOGO:\nE assim a justiça vigilante prevalece. Com a queda de Sid Burn, os Coyotes que sobraram se espalham ao vento. Mesmo assim, Convoy não deixa de pensar nos poderes maiores por trás de tudo. Enquanto o petróleo for o sangue das máquinas do mundo, homens maus vão disputar o controle dele. Mas tudo bem. Quando eles voltarem, ele estará pronto . . . \n\x01ey1Recompensa Liberada: \x15  \x014.\x1CMammoth Clássico\x15 \x01\x9A|\\(Indisponível na Campanha)\x15\n
+
+# --- Dave ---
+04550 Conheça Dave, um hippie aventureiro que também é apaixonado por OVNIs. Na verdade, Dave diz ter sido recrutado por um extraterrestre para ajudar a achar a nave dele, roubada da Área 51 pelos Coyotes. Até a nave aparecer, a paz vai ter que esperar...\n\x01\x8AT5ARMA ESPECIAL: \x15Invasão\n\x01ey1PETISCO FAVORITO: \x15Soja Bem Temperada
+046BC VISÃO PSICODÉLICA
+046E4 A pedido de Convoy, Dave vigia uma estação de esqui no Colorado. Ou foi de novo aquela voz na cabeça dele que o chamou para cá? Tanto faz, porque quando um apicultor militante começa a depredar a área, o cara tranquilo entra em ação do mesmo jeito...
+04808 RODANDO NA RESERVA
+04834 Com o caipira maluco fora do caminho, Dave segue para o sul atrás de Coyotes, OVNIs e um pouco de combustível. Ele anda tendo visões muito iradas de um meteoro gigante num deserto. Mas onde? Ei, uns Coyotes estão aprontando nos campos de petróleo ali perto. Perfeito, Dave precisava mesmo de gasolina . . .
+04974 MISSÃO VIAJANDONA
+0499C Próxima parada? O local da queda do meteoro no Arizona, bicho! Área proibida, ela puxa Dave como um ímã. Lá ele encontra um monte de Coyotes, incluindo um gordinho dirigindo um ônibus de presídio roubado. Ei, será que estão escondendo o OVNI dentro daquele ônibus?
+04AAC EPÍLOGO:\nÉ, dar uma surra naquele moleque metido foi bom demais! Mas e o disco voador? Por que todo mundo está rindo, cara? Eles não sabem que OVNIs são de verdade?! E os artefatos, hein? Espera . . . o que é aquilo, bicho? Luzes . . . é, total . . . tem luzes no céu!!!\n\x01ey1Recompensa Liberada: \x15  \x014.\x1CGrooVan Clássica\x15 \x01\x9A|\\(Indisponível na Campanha)\x15
+
+# --- John Torque ---
+04C2C Ex-trapaceiro de Las Vegas, Torque foi recrutado por Convoy para entrar nos Vigilantes e virar seu braço direito. Ainda sofrendo com a abstinência do jogo, "O Cara" desconta a frustração nos bandidos. Diz a lenda que ninguém cruza o caminho de JT e sai vivo.\n\x01\x8AT5ARMA ESPECIAL: \x15Terremoto de Grave\n\x01ey1ACESSÓRIO FAVORITO: \x15Baralho Duplo de Pôquer
+04D9C APOSTA SEGURA
+04DC4 Na primeira tarefa, Convoy manda Torque proteger os campos de petróleo do sul. Ao chegar, ele encontra Molo, um aspirante a Coyote, destruindo tudo com aquele ônibus monstruoso. Pesando as chances, JT decide ensinar ao moleque um pouco de respeito pela propriedade alheia . . .
+04EFC MARÉ DE AZAR
+04F20 Com os campos de petróleo protegidos, Torque é chamado para ajudar Dave a limpar as passagens das montanhas do Colorado. Quando chega, Dave sumiu. Em vez disso, JT quase bate em Sid Burn, o chefão dos Coyotes, descendo as encostas a toda com um de seus comparsas!
+0503C OLHOS DE COBRA
+05060 John está levando Sid para as autoridades. Por ironia, os federais estão lá em Las Vegas, o antigo ponto de jogatina de JT. Distraído, Torque não percebe Boogie e sua turma de tocaia na Represa Hoover. Azar do Boogie: JT não dança!
+05174 EPÍLOGO:\nCom mais uma batalha para trás, "O Cara" sente um pouco de cansaço. Será que ele merece transformar esta vitória numas feriazinhas em Vegas? Será que vai resistir à tentação do jogo, ainda mais com o tesouro do Boogie no porta-malas? Ao pisar no acelerador, JT sorri . . .\n\x01ey1Recompensa Liberada: \x15  \x014.\x1CJefferson Clássico\x15 \x01\x9A|\\(Indisponível na Campanha)\x15
+
+# --- Chassey ---
+052FC Dublê e aspirante a atriz, Chassey foi recrutada pelos federais para se infiltrar nos Vigilantes e juntar provas contra os rebeldes de Convoy. Ela logo percebeu que a agência entendeu tudo errado, mas está se divertindo demais para fazer alguma coisa a respeito. Ela é toda a favor da causa Vigilante . . . e da fama!\n\x01\x8AT5ARMA ESPECIAL: \x15Engarrafamento\n\x01ey1SOMBRA FAVORITA: \x15Azul Estrela dos Sonhos
+054A0 QUEIMA, BABY, QUEIMA!
+054CC A missão de Chassey começa a toda. Graças a uma informação secreta da central, ela conseguiu interceptar Sid Burn na Represa Hoover. Uma agente novata capturando o homem mais procurado do país? Ah, com certeza! Seria ótimo para a carreira dela, e para a fama dela com os Vigilantes!
+05608 RÍMEL
+05628 Que prisão esplêndida! O pobre Sid nem viu o que o atingiu. Pena... ele até que era bonitinho. O que importa é que os chefes de Chassey estão radiantes, e Convoy também. A próxima tarefa? Um gorducho num ônibus. Hã? Isso é piada?!
+0571C UM GOSTINHO DE MEL
+05748 Depois de entregar Molo, Chassey quer sair. Bancar a babá não estava na descrição do cargo. Além disso, os Coyotes estão acabados e ela não vai dedurar Convoy. Calma lá, diz a central. Um suspeito conhecido como Beezwax estaria espalhando abelhas radioativas pelo sudoeste. Como é que é?!
+05880 EPÍLOGO:\nChassey cansou: a pele está toda ressecada de tanta exposição! O rádio chia . . . é o próprio Diretor. Primeiro os parabéns, depois a próxima ordem: "Acabe com os Vigilantes." Chassey desliga o rádio. Sinto muito, não dá: ela está indo para o oeste . . . para Hollywood.\n\x01ey1Recompensa Liberada: \x15  \x014.\x1CI-76 Piranha Clássico\x15 \x01\x9A|\\(Indisponível na Campanha)\x15
+
+# --- Sid Burn ---
+05A14 Sidney E. Burn é o mercenário motorizado mais famoso do mundo, especialista em caos e sabotagem. Fora do trabalho, ele se dedica a incêndios, seu passatempo querido. Prometeram a ele 100 milhões de dólares, um consórcio estrangeiro de petróleo, para desestabilizar a economia dos EUA, e ele quer botar fogo no circo, literalmente!\n\x01\x8AT5ARMA ESPECIAL: \x15Grandes Bolas de Fogo\n\x01ey1FRASE FAVORITA: \x15"Eu, eu mesmo e eu!"
+05BA8 POÇOS EM CHAMAS
+05BCC Sidney está a caminho de explodir os campos de petróleo do sul, uma grande refinaria americana na mira de seus patrões. Ao chegar, encontra aquele bom samaritano chato do Convoy passeando com o caminhão. Perfeito! Acabar com o velhote vai render um bônus extra para Sidney!
+05CF0 ILHADO NA NEVE
+05D14 Depois de esmagar Convoy, Sid se reúne com os comparsas para planejar. Lá ele fica sabendo que o Vigilante Dave foi mandado para o Colorado. Dave não era aquele hippie esquisito que dizem ter armas alienígenas poderosíssimas? Isso deve valer uma fortuna, parceiro!
+05E2C QUE REPRESA, BABY!
+05E50 Que perda de tempo, esse Dave. Disco voador uma ova! Aquela van era só rádios, antenas e outras tralhas. O que é isso? A Agente Blue foi vista passeando pela Represa Hoover? Caramba, ela é um arraso! Uma ótima chance para se apresentar, ao estilo Sidney!
+05F64 EPÍLOGO:\nA briguenta Chassey deu trabalho mesmo. Sidney sempre se orgulhou de saber o que faz uma mulher funcionar. Pena que ele não ouve o tique-taque da bomba incendiária que Chassey plantou no Manta dele. Se não achar logo, os planos de aposentadoria vão virar fumaça. Ironia trágica ou justiça poética?\n\x01ey1Recompensa Liberada: \x15  \x014.\x1CManta Clássico\x15 \x01\x9A|\\(Indisponível na Campanha)\x15
+
+# --- Boogie ---
+060F0 Boogie é um fashionista dos anos 70 e campeão de vários torneios de dança disco, todos arranjados a favor dele. Quando não está rebolando nos inferninhos da região, este baixinho malvado faz os trabalhos sujos de Sid por todo o deserto . . .\n\x01\x8AT5ARMA ESPECIAL: \x15Inferno Disco\n\x01ey1ACESSÓRIO FAVORITO DO CARRO: \x15Dados de Pelúcia
+06230 TORQUE MÁXIMO
+06258 Boogie está se exibindo na avenida de Vegas quando Sid liga: precisam dele do outro lado da divisa, no Arizona. Resmungando, Boogie segue para o sul, cruzando a Represa Hoover. Ei, aquele é o durão Torque, dos Vigilantes, vindo na direção dele? Vamos ver se "O Cara" sabe dançar!
+0637C BENS CONGELADOS
+063A4 Parece que Sid se deu mal enquanto Boogie rebolava na represa. Mandam ele recuar para as montanhas enquanto o chefe pensa no próximo passo. Ao chegar, Boogie encontra aquela tal de Chassey vigiando o chalé. Ah, isso não vai rolar: ele não vai largar o lugar dele perto da lareira!
+064E4 A ÚLTIMA DANÇA
+0650C Empanturrado de marshmallow assado, o Boog volta contente para o sul. Parece que o plano de atacar a refinaria voltou, e ele quer ser o primeiro. Ele até chega primeiro, mas na pressa nem percebe o Vigilante Dave e sua turma na cola dele. Ops!!!
+06648 EPÍLOGO:\nBoogie rebola ao som de "Disco Funk". Está eletrizado, a calça brilhando, os passos perfeitos, sem perder uma batida. Ele faz a pose de "Os Embalos de Sábado à Noite" quando a música termina. A plateia vai à loucura! Ele está no seu elemento. Na verdade, parece um sonho . . .\n\x01ey1Recompensa Liberada: \x15  \x014.\x1CLeprechaun Clássico\x15 \x01\x9A|\\(Indisponível na Campanha)\x15
+
+# --- Beezwax ---
+067C0 Apicultor andarilho do Arizona, Beezwax vivia invadindo terras militares em busca do melhor mel de saguaro. Mas quando suas queridas abelhas sofreram mutação por causa da radiação, ele entrou para os Coyotes para se vingar do governo . . .\n\x01\x8AT5ARMA ESPECIAL: \x15Enxame Mutante\n\x01ey1BEBIDA FAVORITA: \x15Suco de Agave Fermentado
+06928 ABELHA ATENTA
+0694C Nos pastos verdes da Califórnia, os pés de laranja estão em flor e, neste momento, a vida parece boa para Beezwax. Pena que a cera acumulada nos ouvidos não o deixa ouvir um carro chegando, até a agente Chassey Blue estar em cima dele!
+06A70 ABELHA OPERÁRIA
+06A98 Beezwax adorou soltar o enxame em cima da agente metida, porque o ódio dele pelo governo é total. Depois da batalha, ele leva as colmeias para o Arizona para colher o néctar de cacto do fim da estação. Lá, encontra um hippie pisoteando todo o campo de saguaros!
+06BBC ABELHA PREMIADA
+06BE4 Beezwax percebe que as abelhas estão cansadas. Lugar melhor para relaxar que um chalé de esqui abandonado nas Montanhas Rochosas? Pena que o esconderijo está ocupado por Convoy e sua turma. Não tem volta: a colmeia precisa hibernar!
+06CE8 EPÍLOGO:\nQuando o sol da primavera derrete a neve das passagens, Beezwax viaja para o leste da Sierra com um antigo mapa indígena na mão. Depois de dias de viagem, descobre de repente um vale idílico escondido entre enormes penhascos: a lendária Campina dos Favos, enfim!\n\x01ey1Recompensa Liberada: \x15  \x014.\x1CStag Clássico\x15 \x01\x9A|\\(Indisponível na Campanha)\x15
+
+# --- Molo ---
+06E50 Infrator juvenil reincidente, Molo vem do Brooklyn, em Nova York. Enquanto cumpria serviço comunitário, sequestrou um ônibus de presídio e foi para o oeste conhecer seu ídolo, o famigerado Sid Burn. Molo tem certeza de que vai impressionar Sid o bastante para entrar na gangue dos Coyotes . . .\n\x01\x8AT5ARMA ESPECIAL: \x15Inspeção de Fumaça \n\x01ey1PETISCO FAVORITO: \x15Pizza de Hambúrguer com Chili
+06FC4 INICIAÇÃO
+06FE8 Doido para se provar, Molo agarra a chance de enfrentar os Vigilantes. Dizem que Dave, o caçador de OVNIs, está no local do meteoro esperando sinais do céu. Se Molo der uma surra no hippie, com certeza vai ganhar pontos com Sid!
+07108 O PEIXE GRANDE
+07130 Sidney ficou impressionado mesmo. Não só aceita Molo na gangue como confia a ele uma tarefa crucial: ir à Califórnia acabar com Convoy. Será que Sid está usando ele de isca? E daí? Ele vai esmagar o velho!
+07234 QUEM É O CARA?
+0725C Para surpresa de Sid, Molo e seu ônibus estão imparáveis. Só falta uma ponta solta: John Torque, o parceiro brutal de Convoy, está decidido a manter a refinaria funcionando. Será que Molo consegue distrair "O Cara" com uma briguinha?
+07370 EPÍLOGO:\nOlhando as chamas do carro de JT, Molo fica com a cabeça a mil e o ego inflando. O que faz de Sid o mercenário mais malvado do mundo? Não foi Molo quem fez todo o trabalho sujo?? Quando o Manta de Sid surge no horizonte, Molo sorri e dá a partida...\n\x01ey1Recompensa Liberada: \x15  \x014.\x1CIncarcerator Clássico\x15 \x01\x9A|\\(Indisponível na Campanha)\x15
+
+# --- Como Jogar ---
+074DC O Básico do Vigilante
+07508 \x95  \x13Dirija seu carro por todo canto...\n\x95  \x13Pegue armas e power-ups...\n\x95  \x13Ache os carros inimigos e atire à vontade...\n\x95  \x13Destrua os inimigos com estilo...\n\x95  \x13Fique vivo e divirta-se!
+075E0 É só dirigir e atirar! Consegue lembrar disso?
+07624 Armas
+07644 \x95  \x13Além da Metralhadora embutida, seu carro leva até três armas extras ao mesmo tempo.\n\x95  \x13Passe com o carro em cima do ícone de uma arma para pegá-la. \n\x95  \x13Quando a munição acaba, a arma cai do carro.\n\x95  \x13A Metralhadora tem munição infinita, mas superaquece se usada sem parar!\n\x95  \x13Cada carro tem uma Arma Especial única. Experimente todas!
+077D8 CANHÃO
+077F8 FOGUETES
+07818 MÍSSEIS
+0783C MORTEIRO
+0785C MINAS
+0787C ARMA ESPECIAL
+078A4 ARMA ALEATÓRIA
+078CC Power-Ups
+078F0 \x95  \x13Pegue ícones de Power-Up durante a batalha para levar vantagem.\n\x95  \x13Os Power-Ups duram pouco tempo. Quando o ícone na tela começar a piscar, o Power-Up está para acabar!\n\x95  \x13Quando seu carro estiver muito danificado, procure Escudos e/ou chaves de Conserto, rapidinho!\n\x95  \x13Em qualquer modo de Um Jogador, junte 100 artefatos Alienígenas nas cinco arenas padrão para liberar um veículo secreto!
+07A90 CONSERTO
+07AB0 ESCUDOS
+07AD0 BLOQUEADOR DE RADAR
+07AF8 MULTIPLICADOR DE DANO
+07B24 Moço, esta tecnologia é muuuito confidencial...
+07B74 Ataques Carregados
+07B9C \x95  \x13Cada arma comum também dispara até três níveis de ataque carregado.\n\x95  \x13Segure um dos botões de arma para carregar e solte o botão assim que chegar ao nível desejado.\n\x95  \x13A maioria dos ataques carregados é ofensiva, mas alguns são defensivos: experimente todos!\n\x95  \x13A Metralhadora e as Armas Especiais não têm ataque carregado.
+07D10 Quer os velhos combos do V8? Ainda tenho!
+07D50 Whammies, Arrasos, Banzai!
+07D84 \x95  \x13Se você acertar um carro inimigo com duas (ou mais) armas diferentes ao mesmo tempo, é um "Whammy" \x96 um multiplicador de dano!\n\x95  \x13Quando um carro inimigo fica detonado, você tem alguns segundos antes de ele explodir \x96 é a sua chance de "Arrasar" com ele usando um Ataque Carregado ou uma Arma Especial e ganhar Pontos de Sucata extras!\n\x95  \x13Se o seu carro ficar detonado, você ainda pode partir para o "Banzai" e causar um baita estrago: segure LB + RB enquanto pega fogo para explodir!
+07F64 Ei, eu sei todos os truques! E você??
+07FA4 Pontos de Sucata
+07FCC \x95  \x13Juntando Pontos de Sucata você continua aumentando a força inicial do carro que está dirigindo, até encher a barra de Pontos de Sucata.\n\x95  \x13Ícones de Sucata saem dos Whammies e dos carros destruídos. Eles ficam no mapa por pouco tempo, então pegue rápido!\n\x95  \x13Faça Arrasos para ganhar Pontos de Sucata extras!\n\n
+08140 Dança mais quem é mais forte, otário!
+08188 Direção Avançada
+081B4 \x95  \x13Dirigindo, segure Freio + Acelerador para curvas derrapando, inclusive cavalos de pau.\n\x95  \x13Acelerando, toque duas vezes rápido e segure o Acelerador para reduzir a marcha e ganhar um pouco de velocidade.\n\x95  \x13Para um grande impulso, use o Ataque Carregado Pós-Combustor (Míssil Nível 1)\n\x95  \x13Para frear ou dar ré mais rápido, toque duas vezes rápido e segure o Freio.\n\x95  \x13Se o carro ficar de cabeça para baixo, aperte o direcional para a esquerda ou a direita várias vezes para desvirar. 
+083A0 Pise FUNDO ou fique no MUNDO da lua, parceiro!
+083DC O ano é 1975.\nPressionado por uma longa crise do petróleo e por novas modas subversivas da cultura pop, o sistema americano está à beira do colapso.  Meses de distúrbios levaram a polícia para as cidades, deixando o interior sem proteção contra os "Coyotes" \x96 gangues motorizadas com armas experimentais roubadas.\nPor sorte, surgiu por aqui uma nova raça de combatentes do crime \x96 os "Vigilantes".  Esses guerreiros da estrada prometem restaurar a ordem nas estradas menos movimentadas e espalhar o estilo dos anos 70 pelo caminho.\nBem-vindo ao mundo de Vigilante 8 . . .
+08634 Quer sabotagem e caos, parceiro? É só chamar!
+08674 Compre o jogo completo e aproveite estas qualidades incríveis:\n   \x95  Oito carros com melhorias e mais um veículo secreto!\n   \x95  Cinco arenas grandes e interativas! \n   \x95  Modo Campanha completo para Um Jogador!\n   \x95  Multijogador em tela dividida para até quatro!\n   \x95  Multijogador online para até oito!\n   \x95  Placares, Conquistas e itens para liberar!\n   \x95  Conteúdo extra para baixar!
+
+# --- Controles ---
+08814 Freio/Ré
+0883C Pedir/Mandar Conserto
+08868 Menu de Pausa
+0888C Mudar Câmera
+088B0 Direção
+088D0 Atirar
+088F4 Arma Anterior
+0891C Próxima Arma
+08940 Acelerador
+0895C Trocar Alvo
+08984 Arma 1
+089AC Arma 2
+089D4 Arma 3
+089FC Metralhadora
+08A20 Girar Câmera
+08A48 Placar da Batalha
+08A70 Clique: Provocar
+08A98 Clique: Mudar Visão
