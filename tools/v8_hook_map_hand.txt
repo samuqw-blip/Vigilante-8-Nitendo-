@@ -1,0 +1,48 @@
+# vigilante8-nx (2026-12-19): Renut hooks placed by hand in Vigilante 8: Arcade (XDK 2.0.7645), read by
+# tools/v8_hook_remap.py --hand. One line each: D3D name, this game's address, evidence. "delta" is the distance
+# Keflings address -> ours of the run it lies in (keflings-nx's hooks, same D3D 2.0.7645.1).
+D3DDevice_Swap                          82140720  the only caller of VdSwap; 388 insns (tables 357, 369)
+D3D_SynchronizeToPresentationInterval   82140230  Swap's own delta (-0xA9048); 119 insns (table 106)
+D3D_CDevice_KickOff                     82144300  called by Swap; 64 insns (table 63); delta -0xA1E00
+D3D_CDevice_KickOffSegment              82144178  97 insns = table; delta -0xA1E00
+D3D_CDevice_BeginRingBig                82144530  called by Swap; 30 insns (table 26); delta -0xA1E08, as BlockUntilIdle and InsertCallback
+D3D_CDevice_BlockOnFence                82143BD0  called by Swap; 51 insns (tables 49, 53); delta -0xA1E00
+D3DDevice_BlockOnFence                  82143EC0  calls D3D_CDevice_BlockOnFence and nothing else of D3D; delta -0xA1E00
+D3D_RingBufferDeviceAllocate            82143348  delta -0xA1E00; 139 insns (table 129)
+D3DDevice_SetRingBufferParameters       82144678  271 insns (tables 260, 266, 273); delta -0xA1E08
+D3DDevice_IsFencePending                82144438  delta -0xA1E00; 36 insns (table 30)
+D3DDevice_Resolve                       82141F88  918 insns (tables 869, 913, 949); calls GetSubresourceLayout (82137EC8) and KickOff
+Direct3D_CreateDevice                   82135CD0  the only D3D function with the device size 0x5E00; 53 insns = table
+D3DDevice_BeginVertices                 82134358  calls the same state flushes as the draws; 294 insns (table 296)
+D3DDevice_DrawVertices                  82134848  252 insns (tables 250, 251); Keflings DrawVertices -> DrawIndexedVertices 0x3F0, here too
+D3DDevice_DrawIndexedVertices           82134C38  DrawVertices + 0x3F0 as in Keflings; 276 insns (table 278)
+D3DDevice_ClearF                        8213FD10  74 insns (table 73); Clear at +0x128 as in Keflings
+D3DDevice_Clear                         8213FE38  47 insns = table; ClearF + 0x128 as in Keflings
+D3DDevice_EndTiling                     82141350  calls Resolve, SetViewport, KickOff; 302 insns (tables 284, 304)
+D3DDevice_BeginTiling                   82140FD0  EndTiling - 0x380 as in Keflings (224 insns); calls ClearF
+D3DDevice_SetPredication                82140E60  91 insns = table; called by EndTiling; BeginTiling - 0x170 as in Keflings
+D3D_ResetAllState                       8213BC70  61 insns = table; delta -0x9BC18, the run's six functions all at it
+D3D_SetViewport                         8213BD68  delta -0x9BC18; 150 insns (table 153)
+D3DDevice_SetViewport                   8213BFD0  delta -0x9BC18; 32 insns (table 31); called by EndTiling
+D3D_SetSurfaceInfo                      8213C070  delta -0x9BC18; 36 insns (table 38)
+D3DDevice_SetRenderTarget               8213C100  delta -0x9BC18; 210 insns (table 217); called by InitializePresentationParameters
+D3DDevice_SetDepthStencilSurface        8213C448  delta -0x9BC18; 182 insns = table; called by InitializePresentationParameters
+D3DDevice_SetScissorRect                8213B6C8  62 insns (table 63); Keflings ScissorRect -> StreamSource 0x F8 = 62 insns
+D3DDevice_SetStreamSource               8213B810  72 insns (table 71), 9 callers; Keflings StreamSource -> Indices 0x120 = 72 insns
+D3DDevice_SetIndices                    8213B9B8  36 insns = table; reads the device's index buffer at 12436 (0x3094, XDK 2.0.7645's)
+D3DDevice_SetGammaRamp                  8213BAD0  52 insns (table 49); first of the two gamma setters InitializePresentationParameters calls (N&B's order)
+D3D_InitializeApiState                  821457A0  154 insns = table; the only D3D function that forms the state table's address 0x823915C0
+D3D_InitializePresentationParameters    82145A08  InitializeApiState + 0x268 as in Keflings; 147 insns (table 143); calls the gamma setters, SetRenderTarget, SetDepthStencilSurface
+D3DDevice_SetTexture                    82138F38  95 insns (tables 94, 95), 8 callers; directly after Surface_GetDesc (the volume functions between are dropped here)
+D3DDevice_UnsetAll                      82135B18  68 insns = table; unbinds the shaders, declaration, textures, streams, indices, targets; CreateDevice at +0x1B8 as in Keflings
+D3DDevice_CreatePixelShader             82134108  68 insns = table; CreateVertexShader at +0x110 as in Keflings
+D3DDevice_CreateVertexShader            82134218  60 insns = table; CreatePixelShader + 0x110 as in Keflings
+D3D_CDevice_Uninitialize                82146200  called by the device's Release; VdShutdownEngines; 96 insns (tables 79, 111)
+D3D_XenonGpu_Initialize                 82151F88  116 insns = table; called by the device initialisation (82145F18, CreateDevice's)
+D3D_Get2DSurfaceDesc                    82137DC8  called by D3DSurface_GetDesc (the base's GetDesc takes the 2D form); GetSubresourceLayout - 0x100; the 3D form is dropped here
+D3DTexture_GetSurfaceLevel              82138A98  46 insns as Keflings' (0xB8); GetLevelCount + 0x10 (the thunk between is dropped here)
+D3DCubeTexture_GetCubeMapSurface        82138B70  45 insns (Keflings' 46); after D3DTexture_LockRect (82138B50); D3DCubeTexture_LockRect 82138C28 shows the game has cube textures
+D3DLineTexture_LockRect                 -         the 6534 lead 82323D00 lies outside the D3D library (CRT range); the table marks its signature not unique
+# Hooks the base binds that keflings-nx does not list:
+D3DDevice_SetPWLGamma                   8213BBA0  the second gamma setter InitializePresentationParameters calls (N&B's order); 52 insns (table 49); ResetAllState - 0xD0
+D3DDevice_GetStreamSource               8213B930  directly after SetStreamSource; reads the stream slots (lwzx) and writes the three out pointers

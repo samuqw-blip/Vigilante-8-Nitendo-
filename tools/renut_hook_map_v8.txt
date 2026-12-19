@@ -1,0 +1,338 @@
+# vigilante8-nx: Renut's Direct3D hooks at Vigilante 8: Arcade's functions (XDK 2.0.7645), read by
+# tools/v8_hook_rewrite.py. Written by tools/v8_hook_remap.py --emit-map: do not edit, edit the hand file.
+#   NAME  ADDRESS|-  evidence
+D3DDevice_InsertCallback                         82144620  size 21 = table
+D3DDevice_AddRef                                 82135760  size 5 = table
+D3DDevice_AcquireThreadOwnership                 -         not placed: candidates 82135A80(38), table sizes [16], leads -
+D3DDevice_ReleaseThreadOwnership                 -         not placed: only function of size 4 within 0x800 of a near anchor delta
+D3DDevice_GetDisplayMode                         -         not placed: candidates 82135E80(-), table sizes [9], leads -
+D3DDevice_BlockOnFence                           82143EC0  hand: calls D3D_CDevice_BlockOnFence and nothing else of D3D; delta -0xA1E00
+D3D_SynchronizeToPresentationInterval            82140230  hand: Swap's own delta (-0xA9048); 119 insns (table 106)
+D3DResource_GetDevice                            -         not placed: candidates 82136670(50) 82136608(-), table sizes [10], leads -
+D3DDevice_SetGammaRamp                           8213BAD0  hand: 52 insns (table 49); first of the two gamma setters InitializePresentationParameters calls (N&B's order)
+Direct3D_CreateDevice                            82135CD0  hand: the only D3D function with the device size 0x5E00; 53 insns = table
+D3DDevice_Release                                82135A28  size 21 = table
+D3D_XenonGpu_Initialize                          82151F88  hand: 116 insns = table; called by the device initialisation (82145F18, CreateDevice's)
+D3D_InitializeApiState                           821457A0  hand: 154 insns = table; the only D3D function that forms the state table's address 0x823915C0
+D3D_InitializePresentationParameters             82145A08  hand: InitializeApiState + 0x268 as in Keflings; 147 insns (table 143); calls the gamma setters, SetRenderTarget, SetDepthStencilSurface
+D3D_CDevice_Uninitialize                         82146200  hand: called by the device's Release; VdShutdownEngines; 96 insns (tables 79, 111)
+D3D_CDevice_KickOff                              82144300  hand: called by Swap; 64 insns (table 63); delta -0xA1E00
+D3D_CDevice_KickOffSegment                       82144178  hand: 97 insns = table; delta -0xA1E00
+D3D_CDevice_BeginRingBig                         82144530  hand: called by Swap; 30 insns (table 26); delta -0xA1E08, as BlockUntilIdle and InsertCallback
+D3D_CDevice_BeginRingManual                      -         not placed: candidates 82051590(-), table sizes [2], leads -
+D3D_RingBufferDeviceAllocate                     82143348  hand: delta -0xA1E00; 139 insns (table 129)
+D3DDevice_SetRingBufferParameters                82144678  hand: 271 insns (tables 260, 266, 273); delta -0xA1E08
+D3DDevice_Swap                                   82140720  hand: the only caller of VdSwap; 388 insns (tables 357, 369)
+D3D_CDevice_BlockOnFence                         82143BD0  hand: called by Swap; 51 insns (tables 49, 53); delta -0xA1E00
+D3D_CBlocker_Check                               82135778  neighbour distance (82135760..82135A28), 54 insns
+D3DDevice_IsFencePending                         82144438  hand: delta -0xA1E00; 36 insns (table 30)
+D3DDevice_DrawVertices                           82134848  hand: 252 insns (tables 250, 251); Keflings DrawVertices -> DrawIndexedVertices 0x3F0, here too
+D3DDevice_DrawIndexedVertices                    82134C38  hand: DrawVertices + 0x3F0 as in Keflings; 276 insns (table 278)
+D3DDevice_DrawVerticesUP                         82134800  size 18 = table
+D3DDevice_DrawIndexedVerticesUP                  -         not placed: candidates 82134D68(-) 821354C8(-), table sizes -, leads -
+D3DDevice_BeginVertices                          82134358  hand: calls the same state flushes as the draws; 294 insns (table 296)
+D3DDevice_ClearF                                 8213FD10  hand: 74 insns (table 73); Clear at +0x128 as in Keflings
+D3DDevice_Clear                                  8213FE38  hand: 47 insns = table; ClearF + 0x128 as in Keflings
+D3DDevice_Resolve                                82141F88  hand: 918 insns (tables 869, 913, 949); calls GetSubresourceLayout (82137EC8) and KickOff
+D3DDevice_BeginTiling                            -         the N&B update form; raw:824EFBC8 is bound instead
+raw:824EFBC8                                     82140FD0  D3DDevice_BeginTiling: hand: EndTiling - 0x380 as in Keflings (224 insns); calls ClearF
+D3DDevice_EndTiling                              -         the N&B update form; raw:824F0150 is bound instead
+raw:824F0150                                     82141350  D3DDevice_EndTiling: hand: calls Resolve, SetViewport, KickOff; 302 insns (tables 284, 304)
+D3DDevice_BeginExport                            -         not placed: candidates 82136D80(-) 82136E70(65), table sizes -, leads -
+D3DDevice_EndExport                              -         not placed: candidates 82136E88(-) 82136F78(152), table sizes -, leads -
+D3DDevice_SetVertexShader                        82133CB0  size 115 = table
+D3DDevice_SetPixelShader                         821339F8  size 111 = table
+D3DDevice_CreateSurface                          82138D68  neighbour distance (82138C48..82138EA0), 78 insns
+D3DResource_Destroy                              82135E38  neighbour distance (82135DA8..82136578), 132 insns
+D3D_UnlockResource                               82136350  neighbour distance (82135DA8..82136578), 68 insns
+D3DVertexBuffer_Unlock                           82136788  size 4 = table
+D3DSurface_UnlockRect                            -         not placed: candidates 82137288(28) 82137270(5), table sizes [6], leads -
+D3D_LockResource                                 -         not placed: candidates 82136048(194), table sizes [140, 141], leads -
+D3DVertexBuffer_Lock                             82136738  size 20 = table
+D3DIndexBuffer_Lock                              82136848  size 18 = table
+D3D_LockSurface                                  82138390  neighbour distance (82137DC8..82138A88), 53 insns
+D3D_Lock2DSurface                                82138468  neighbour distance (82137DC8..82138A88), 36 insns
+D3D_Lock3DSurface                                -         not placed: candidates 821385F8(-) 82138448(-), table sizes [42], leads -
+D3DLineTexture_LockRect                          82138B50  neighbour distance (82138A98..82138B70), 7 insns
+D3DSurface_LockRect                              -         not placed: candidates 82138F38(95) 82130690(32), table sizes [8], leads -
+D3DVolume_LockBox                                -         not placed: candidates 82138FA8(-) 82130700(-), table sizes [7], leads -
+D3DResource_AddRef                               82136578  size 29 = table
+D3DResource_Release                              821365F0  size 32 = table
+D3DResource_GetType                              82135DA8  size 35 = table
+D3DSurface_GetDesc                               82138EA0  size 38 = table
+D3DVolume_GetDesc                                -         not placed: candidates 82138F60(-) 821306B8(-), table sizes [17], leads -
+D3D_Get2DSurfaceDesc                             82137DC8  hand: called by D3DSurface_GetDesc (the base's GetDesc takes the 2D form); GetSubresourceLayout - 0x100; the 3D form is dropped here
+D3D_Get2DSurfaceDesc_Thunk                       -         not placed: candidates 82138A98(46) 82323C40(-), table sizes -, leads -
+D3D_Get3DSurfaceDesc                             -         not placed: collision at 82137DC8
+D3D_Get3DSurfaceDesc_Thunk                       82138C28  neighbour distance (82138B70..82138C48), 7 insns
+D3D_GetLevelLayout                               82137A00  size 241 = table
+D3D_GetSubresourceLayout                         82137EC8  neighbour distance (82137DC8..82138A88), 305 insns
+D3DBaseTexture_GetLevelCount                     82138A88  size 4 = table
+D3DArrayTexture_UnlockRect                       82137270  size 5 = table
+D3DConstantBuffer_Unlock                         82136890  size 3 = table
+D3DTexture_GetSurfaceLevel                       82138A98  hand: 46 insns as Keflings' (0xB8); GetLevelCount + 0x10 (the thunk between is dropped here)
+D3DCubeTexture_GetCubeMapSurface                 82138B70  hand: 45 insns (Keflings' 46); after D3DTexture_LockRect (82138B50); D3DCubeTexture_LockRect 82138C28 shows the game has cube textures
+D3DVolumeTexture_GetVolumeLevel                  -         not placed: candidates 82323DE0(-) 82138B98(-), table sizes [43], leads -
+D3DDevice_CreateVertexBuffer                     82136670  size 50 = table
+D3DDevice_CreateIndexBuffer                      82136798  size 43 = table
+D3DDevice_CreateTexture                          82138C48  size 72 = table
+D3D_SetTextureHeader                             821384F8  neighbour distance (82137DC8..82138A88), 198 insns
+D3D_FindTextureSize                              82137538  size 220 = table
+D3D_GetMaxMipLevels                              82137390  size 33 = table
+D3D_GetTextureDimensions                         821371D8  size 38 = table
+D3D_BlockSizeOfGpuFormat                         821372F8  size 38 = table
+D3D_AlignTextureDimensions                       82137418  size 72 = table
+D3D_GetMipTailLevelOffsetCoords                  821378A8  size 86 = table
+D3DDevice_CreateVertexShader                     82134218  hand: 60 insns = table; CreatePixelShader + 0x110 as in Keflings
+D3DDevice_CreatePixelShader                      82134108  hand: 68 insns = table; CreateVertexShader at +0x110 as in Keflings
+D3DDevice_CreateVertexDeclaration                82133F88  size 33 = table
+XGRegisterVertexShader                           82133BB8  size 62 = table
+D3DDevice_SetRenderState_ZEnable                 82139B20  size 14 = table
+D3DDevice_SetRenderState_ZFunc                   82139B90  size 9 = table
+D3DDevice_SetRenderState_ZWriteEnable            82139B60  size 7 = table
+D3DDevice_SetRenderState_FillMode                82139428  size 7 = table
+D3DDevice_SetRenderState_CullMode                821393F8  size 7 = table
+D3DDevice_SetRenderState_AlphaBlendEnable        82139490  size 32 = table
+D3DDevice_SetRenderState_SeparateAlphaBlendEnable 82139820  size 33 = table
+D3DDevice_SetRenderState_BlendFactor             82139948  neighbour distance (82139938..82139A48), 36 insns
+D3DDevice_SetRenderState_SrcBlend                821395B0  size 31 = table
+D3DDevice_SetRenderState_DestBlend               82139640  size 31 = table
+D3DDevice_SetRenderState_BlendOp                 82139520  size 31 = table
+D3DDevice_SetRenderState_SrcBlendAlpha           82139740  size 23 = table
+D3DDevice_SetRenderState_DestBlendAlpha          821397B0  size 23 = table
+D3DDevice_SetRenderState_BlendOpAlpha            821396D0  size 23 = table
+D3DDevice_SetRenderState_AlphaTestEnable         82139458  size 9 = table
+D3DDevice_SetRenderState_AlphaRef                821398B8  size 13 = table
+D3DDevice_SetRenderState_AlphaFunc               82139918  size 7 = table
+D3DDevice_SetRenderState_StencilEnable           82139BC8  size 14 = table
+D3DDevice_SetRenderState_TwoSidedStencilMode     82139C08  size 9 = table
+D3DDevice_SetRenderState_StencilFail             82139C70  size 9 = table
+D3DDevice_SetRenderState_StencilZFail            82139CA8  size 9 = table
+D3DDevice_SetRenderState_StencilPass             82139CE0  size 7 = table
+D3DDevice_SetRenderState_StencilFunc             82139C40  size 7 = table
+D3DDevice_SetRenderState_StencilRef              82139DE0  size 5 = table
+D3DDevice_SetRenderState_StencilMask             82139E00  size 5 = table
+D3DDevice_SetRenderState_StencilWriteMask        82139E20  size 5 = table
+D3DDevice_SetRenderState_CCWStencilFail          82139D40  size 9 = table
+D3DDevice_SetRenderState_CCWStencilZFail         82139D78  size 9 = table
+D3DDevice_SetRenderState_CCWStencilPass          82139DB0  size 7 = table
+D3DDevice_SetRenderState_CCWStencilFunc          82139D10  size 7 = table
+D3DDevice_SetRenderState_CCWStencilRef           82139E40  size 5 = table
+D3DDevice_SetRenderState_CCWStencilMask          82139E60  size 5 = table
+D3DDevice_SetRenderState_CCWStencilWriteMask     82139E80  size 5 = table
+D3DDevice_SetRenderState_ClipPlaneEnable         82139EA0  size 16 = table
+D3DDevice_SetRenderState_PointSize               8213A1C8  state table 823915C0 record 44 (its partner placed)
+D3DDevice_SetRenderState_PointSizeMin            8213A220  state table 823915C0 record 45 (its partner placed)
+D3DDevice_SetRenderState_PointSpriteEnable       8213A1B8  size 2 = table
+D3DDevice_SetRenderState_PointSizeMax            8213A270  state table 823915C0 record 47 (its partner placed)
+D3DDevice_SetRenderState_MultiSampleAntiAlias    8213A068  size 7 = table
+D3DDevice_SetRenderState_MultiSampleMask         8213A098  size 6 = table
+D3DDevice_SetRenderState_ScissorTestEnable       8213BFC0  state table 823915C0 record 50 (its partner placed)
+D3DDevice_SetRenderState_SlopeScaleDepthBias     82139EF8  size 41 = table
+D3DDevice_SetRenderState_DepthBias               82139FC0  size 38 = table
+D3DDevice_SetRenderState_ColorWriteEnable        8213A0B8  size 14 = table
+D3DDevice_SetRenderState_ColorWriteEnable1       8213A0F8  size 14 = table
+D3DDevice_SetRenderState_ColorWriteEnable2       8213A138  size 14 = table
+D3DDevice_SetRenderState_ColorWriteEnable3       8213A178  size 14 = table
+D3DDevice_SetRenderState_TessellationMode        8213A940  size 9 = table
+D3DDevice_SetRenderState_MinTessellationLevel    8213A8D0  size 9 = table
+D3DDevice_SetRenderState_MaxTessellationLevel    8213A908  size 9 = table
+D3DDevice_SetRenderState_Wrap0                   8213A2C0  size 8 = table
+D3DDevice_SetRenderState_Wrap1                   8213A2E0  size 9 = table
+D3DDevice_SetRenderState_Wrap2                   8213A308  size 9 = table
+D3DDevice_SetRenderState_Wrap3                   8213A330  size 9 = table
+D3DDevice_SetRenderState_Wrap4                   8213A358  size 9 = table
+D3DDevice_SetRenderState_Wrap5                   8213A380  size 9 = table
+D3DDevice_SetRenderState_Wrap6                   8213A3A8  size 9 = table
+D3DDevice_SetRenderState_Wrap7                   8213A3D0  size 7 = table
+D3DDevice_SetRenderState_Wrap8                   8213A3F0  size 8 = table
+D3DDevice_SetRenderState_Wrap9                   8213A410  size 9 = table
+D3DDevice_SetRenderState_Wrap10                  8213A438  size 9 = table
+D3DDevice_SetRenderState_Wrap11                  8213A460  size 9 = table
+D3DDevice_SetRenderState_Wrap12                  8213A488  size 9 = table
+D3DDevice_SetRenderState_Wrap13                  8213A4B0  size 9 = table
+D3DDevice_SetRenderState_Wrap14                  8213A4D8  size 9 = table
+D3DDevice_SetRenderState_Wrap15                  8213A500  size 7 = table
+D3DDevice_SetRenderState_ViewportEnable          8213A620  size 16 = table
+D3DDevice_SetRenderState_HighPrecisionBlendEnable 8213A670  state table 823915C0 record 77 (its partner placed)
+D3DDevice_SetRenderState_HighPrecisionBlendEnable1 8213A708  state table 823915C0 record 78 (its partner placed)
+D3DDevice_SetRenderState_HighPrecisionBlendEnable2 8213A7A0  state table 823915C0 record 79 (its partner placed)
+D3DDevice_SetRenderState_HighPrecisionBlendEnable3 8213A838  state table 823915C0 record 80 (its partner placed)
+D3DDevice_SetRenderState_HalfPixelOffset         8213A978  size 9 = table
+D3DDevice_SetRenderState_PrimitiveResetEnable    8213A9B0  size 7 = table
+D3DDevice_SetRenderState_PrimitiveResetIndex     8213A9E0  size 7 = table
+D3DDevice_SetRenderState_AlphaToMaskEnable       8213AA08  size 7 = table
+D3DDevice_SetRenderState_AlphaToMaskOffsets      8213AA38  size 7 = table
+D3DDevice_SetRenderState_GuardBand_X             8213AA70  size 9 = table
+D3DDevice_SetRenderState_GuardBand_Y             8213AAA0  size 9 = table
+D3DDevice_SetRenderState_DiscardBand_X           8213AAD0  size 7 = table
+D3DDevice_SetRenderState_DiscardBand_Y           8213AAF8  size 9 = table
+D3DDevice_SetRenderState_HiStencilEnable         8213ABC0  size 7 = table
+D3DDevice_SetRenderState_HiStencilWriteEnable    8213ABF0  size 7 = table
+D3DDevice_SetRenderState_HiStencilFunc           8213AC20  size 7 = table
+D3DDevice_SetRenderState_HiStencilRef            8213AC50  size 5 = table
+D3DDevice_SetRenderState_PresentInterval         8213AC70  size 2 = table
+D3DDevice_SetRenderState_PresentImmediateThreshold 8213AC80  size 4 = table
+D3DDevice_SetRenderState_HiZEnable               8213AB28  size 7 = table
+D3DDevice_SetRenderState_HiZWriteEnable          8213AB58  size 21 = table
+D3DDevice_SetRenderState_LastPixel               82139A48  size 9 = table
+D3DDevice_SetRenderState_LineWidth               82139A80  state table 823915C0 record 99 (its partner placed)
+D3DDevice_SetRenderState_Buffer2Frames           82139AF0  size 8 = table
+D3DDevice_SetSamplerState_AddressU               8213B418  size 14 = table
+D3DDevice_SetSamplerState_AddressV               8213B468  size 14 = table
+D3DDevice_SetSamplerState_AddressW               8213B4B8  size 14 = table
+D3DDevice_SetSamplerState_BorderColor            8213B3A8  size 19 = table
+D3DDevice_SetSamplerState_MagFilter              8213AE48  state table 82391A80 record 4 (its partner placed)
+D3DDevice_SetSamplerState_MinFilter              8213ACA0  state table 82391A80 record 5 (its partner placed)
+D3DDevice_SetSamplerState_MipFilter              8213AFE8  size 15 = table
+D3DDevice_SetSamplerState_MipMapLodBias          8213B208  state table 82391A80 record 7 (its partner placed)
+D3DDevice_SetSamplerState_MaxMipLevel            8213B2A8  size 27 = table
+D3DDevice_SetSamplerState_MaxAnisotropy          8213B0E8  size 26 = table
+D3DDevice_SetSamplerState_MagFilterZ             8213AF48  state table 82391A80 record 10 (its partner placed)
+D3DDevice_SetSamplerState_MinFilterZ             8213ADA0  state table 82391A80 record 11 (its partner placed)
+D3DDevice_SetSamplerState_SeparateZFilterEnable  8213B040  state table 82391A80 record 12 (its partner placed)
+D3DDevice_SetSamplerState_MinMipLevel            8213B328  size 27 = table
+D3DDevice_SetSamplerState_TrilinearThreshold     8213B508  size 15 = table
+D3DDevice_SetSamplerState_AnisotropyBias         8213B160  state table 82391A80 record 15 (its partner placed)
+D3DDevice_SetSamplerState_HGradientExpBias       8213B560  size 15 = table
+D3DDevice_SetSamplerState_VGradientExpBias       8213B5B8  size 15 = table
+D3DDevice_SetSamplerState_WhiteBorderColorW      8213B610  size 15 = table
+D3DDevice_SetSamplerState_PointBorderEnable      8213B668  size 17 = table
+D3DDevice_SetTexture                             82138F38  hand: 95 insns (tables 94, 95), 8 callers; directly after Surface_GetDesc (the volume functions between are dropped here)
+D3DDevice_SetStreamSource                        8213B810  hand: 72 insns (table 71), 9 callers; Keflings StreamSource -> Indices 0x120 = 72 insns
+D3DDevice_SetIndices                             8213B9B8  hand: 36 insns = table; reads the device's index buffer at 12436 (0x3094, XDK 2.0.7645's)
+D3DDevice_SetVertexDeclaration                   82133E80  size 5 = table
+D3DDevice_SetViewport                            8213BFD0  hand: delta -0x9BC18; 32 insns (table 31); called by EndTiling
+D3D_SetViewport                                  8213BD68  hand: delta -0x9BC18; 150 insns (table 153)
+D3DDevice_SetScissorRect                         8213B6C8  hand: 62 insns (table 63); Keflings ScissorRect -> StreamSource 0x F8 = 62 insns
+D3D_SetSurfaceClip                               -         not placed: candidates 82139108(188), table sizes [184], leads -
+D3DDevice_SetRenderTarget                        8213C100  hand: delta -0x9BC18; 210 insns (table 217); called by InitializePresentationParameters
+D3DDevice_SetDepthStencilSurface                 8213C448  hand: delta -0x9BC18; 182 insns = table; called by InitializePresentationParameters
+D3D_SetSurfaceInfo                               8213C070  hand: delta -0x9BC18; 36 insns (table 38)
+D3DDevice_SetPredication                         82140E60  hand: 91 insns = table; called by EndTiling; BeginTiling - 0x170 as in Keflings
+D3DDevice_SetShaderGPRAllocation                 82134010  size 58 = table
+D3D_CleanupGprAllocationSetup                    -         not placed: candidates 8213BCA8(-) 82133400(70), table sizes [69], leads -
+D3DDevice_SetScreenExtentQueryMode               -         not placed: only function of size 28 within 0x800 of a near anchor delta
+D3DDevice_UnsetAll                               82135B18  hand: 68 insns = table; unbinds the shaders, declaration, textures, streams, indices, targets; CreateDevice at +0x1B8 as in Keflings
+D3D_ResetAllState                                8213BC70  hand: 61 insns = table; delta -0x9BC18, the run's six functions all at it
+D3D_InvalidateConstants                          -         not placed: candidates 8213B168(-), table sizes -, leads -
+D3DDevice_BlockUntilIdle                         821445A8  size 30 = table
+D3DDevice_SetVertexShaderConstantB               82133878  size 23 = table
+D3DDevice_SetPixelShaderConstantB                821338D8  size 23 = table
+D3DDevice_SetVertexShaderConstantI               82133938  size 21 = table
+D3DDevice_SetPixelShaderConstantI                82133990  size 21 = table
+D3DDevice_GetRenderState_ZEnable                 82139B58  size 2 = table
+D3DDevice_GetRenderState_ZFunc                   82139BB8  size 3 = table
+D3DDevice_GetRenderState_ZWriteEnable            82139B80  size 3 = table
+D3DDevice_GetRenderState_FillMode                82139448  size 3 = table
+D3DDevice_GetRenderState_CullMode                82139418  size 3 = table
+D3DDevice_GetRenderState_AlphaBlendEnable        82139510  size 3 = table
+D3DDevice_GetRenderState_SeparateAlphaBlendEnable 821398A8  size 3 = table
+D3DDevice_GetRenderState_BlendFactor             821399D8  neighbour distance (82139938..82139A48), 28 insns
+D3DDevice_GetRenderState_SrcBlend                82139630  size 3 = table
+D3DDevice_GetRenderState_DestBlend               821396C0  size 3 = table
+D3DDevice_GetRenderState_BlendOp                 821395A0  size 3 = table
+D3DDevice_GetRenderState_SrcBlendAlpha           821397A0  size 3 = table
+D3DDevice_GetRenderState_DestBlendAlpha          82139810  size 3 = table
+D3DDevice_GetRenderState_BlendOpAlpha            82139730  size 3 = table
+D3DDevice_GetRenderState_AlphaTestEnable         82139480  size 3 = table
+D3DDevice_GetRenderState_AlphaRef                821398F0  state table 823915C0 record 25 (its partner placed)
+D3DDevice_GetRenderState_AlphaFunc               82139938  size 3 = table
+D3DDevice_GetRenderState_StencilEnable           82139C00  size 2 = table
+D3DDevice_GetRenderState_TwoSidedStencilMode     82139C30  size 3 = table
+D3DDevice_GetRenderState_StencilFail             82139C98  size 3 = table
+D3DDevice_GetRenderState_StencilZFail            82139CD0  size 3 = table
+D3DDevice_GetRenderState_StencilPass             82139D00  size 3 = table
+D3DDevice_GetRenderState_StencilFunc             82139C60  size 3 = table
+D3DDevice_GetRenderState_StencilRef              82139DF8  size 2 = table
+D3DDevice_GetRenderState_StencilMask             82139E18  size 2 = table
+D3DDevice_GetRenderState_StencilWriteMask        82139E38  size 2 = table
+D3DDevice_GetRenderState_CCWStencilFail          82139D68  size 3 = table
+D3DDevice_GetRenderState_CCWStencilZFail         82139DA0  size 3 = table
+D3DDevice_GetRenderState_CCWStencilPass          82139DD0  size 3 = table
+D3DDevice_GetRenderState_CCWStencilFunc          82139D30  size 3 = table
+D3DDevice_GetRenderState_CCWStencilRef           82139E58  size 2 = table
+D3DDevice_GetRenderState_CCWStencilMask          82139E78  size 2 = table
+D3DDevice_GetRenderState_CCWStencilWriteMask     82139E98  size 2 = table
+D3DDevice_GetRenderState_ClipPlaneEnable         82139EE0  size 3 = table
+D3DDevice_GetRenderState_PointSize               8213A210  size 4 = table
+D3DDevice_GetRenderState_PointSizeMin            8213A260  size 4 = table
+D3DDevice_GetRenderState_PointSpriteEnable       8213A1C0  size 2 = table
+D3DDevice_GetRenderState_PointSizeMax            8213A2B0  size 4 = table
+D3DDevice_GetRenderState_MultiSampleAntiAlias    8213A088  size 3 = table
+D3DDevice_GetRenderState_MultiSampleMask         8213A0B0  size 2 = table
+D3DDevice_GetRenderState_ScissorTestEnable       82139EF0  size 2 = table
+D3DDevice_GetRenderState_SlopeScaleDepthBias     82139FA0  size 7 = table
+D3DDevice_GetRenderState_DepthBias               8213A058  size 4 = table
+D3DDevice_GetRenderState_ColorWriteEnable        8213A0F0  size 2 = table
+D3DDevice_GetRenderState_ColorWriteEnable1       8213A130  size 2 = table
+D3DDevice_GetRenderState_ColorWriteEnable2       8213A170  size 2 = table
+D3DDevice_GetRenderState_ColorWriteEnable3       8213A1B0  size 2 = table
+D3DDevice_GetRenderState_TessellationMode        8213A968  size 3 = table
+D3DDevice_GetRenderState_MinTessellationLevel    8213A8F8  size 4 = table
+D3DDevice_GetRenderState_MaxTessellationLevel    8213A930  size 4 = table
+D3DDevice_GetRenderState_Wrap0                   8213A520  size 3 = table
+D3DDevice_GetRenderState_Wrap1                   8213A530  size 3 = table
+D3DDevice_GetRenderState_Wrap2                   8213A540  size 3 = table
+D3DDevice_GetRenderState_Wrap3                   8213A550  size 3 = table
+D3DDevice_GetRenderState_Wrap4                   8213A560  size 3 = table
+D3DDevice_GetRenderState_Wrap5                   8213A570  size 3 = table
+D3DDevice_GetRenderState_Wrap6                   8213A580  size 3 = table
+D3DDevice_GetRenderState_Wrap7                   8213A590  size 3 = table
+D3DDevice_GetRenderState_Wrap8                   8213A5A0  size 3 = table
+D3DDevice_GetRenderState_Wrap9                   8213A5B0  size 3 = table
+D3DDevice_GetRenderState_Wrap10                  8213A5C0  size 3 = table
+D3DDevice_GetRenderState_Wrap11                  8213A5D0  size 3 = table
+D3DDevice_GetRenderState_Wrap12                  8213A5E0  size 3 = table
+D3DDevice_GetRenderState_Wrap13                  8213A5F0  size 3 = table
+D3DDevice_GetRenderState_Wrap14                  8213A600  size 3 = table
+D3DDevice_GetRenderState_Wrap15                  8213A610  size 3 = table
+D3DDevice_GetRenderState_ViewportEnable          8213A660  size 3 = table
+D3DDevice_GetRenderState_HighPrecisionBlendEnable 8213A700  size 2 = table
+D3DDevice_GetRenderState_HighPrecisionBlendEnable1 8213A798  size 2 = table
+D3DDevice_GetRenderState_HighPrecisionBlendEnable2 8213A830  size 2 = table
+D3DDevice_GetRenderState_HighPrecisionBlendEnable3 8213A8C8  size 2 = table
+D3DDevice_GetRenderState_HalfPixelOffset         8213A9A0  size 3 = table
+D3DDevice_GetRenderState_PrimitiveResetEnable    8213A9D0  size 3 = table
+D3DDevice_GetRenderState_PrimitiveResetIndex     8213AA00  size 2 = table
+D3DDevice_GetRenderState_AlphaToMaskEnable       8213AA28  size 3 = table
+D3DDevice_GetRenderState_AlphaToMaskOffsets      8213AA58  size 5 = table
+D3DDevice_GetRenderState_GuardBand_X             8213AA98  size 2 = table
+D3DDevice_GetRenderState_GuardBand_Y             8213AAC8  size 2 = table
+D3DDevice_GetRenderState_DiscardBand_X           8213AAF0  size 2 = table
+D3DDevice_GetRenderState_DiscardBand_Y           8213AB20  size 2 = table
+D3DDevice_GetRenderState_HiStencilEnable         8213ABE0  size 3 = table
+D3DDevice_GetRenderState_HiStencilWriteEnable    8213AC10  size 3 = table
+D3DDevice_GetRenderState_HiStencilFunc           8213AC40  size 3 = table
+D3DDevice_GetRenderState_HiStencilRef            8213AC68  size 2 = table
+D3DDevice_GetRenderState_PresentInterval         8213AC78  size 2 = table
+D3DDevice_GetRenderState_PresentImmediateThreshold 8213AC90  size 3 = table
+D3DDevice_GetRenderState_HiZEnable               8213AB48  size 3 = table
+D3DDevice_GetRenderState_HiZWriteEnable          8213ABB0  size 3 = table
+D3DDevice_GetRenderState_LastPixel               82139A70  size 3 = table
+D3DDevice_GetRenderState_LineWidth               82139AC0  size 12 = table
+D3DDevice_GetRenderState_Buffer2Frames           82139B10  size 3 = table
+D3DDevice_GetSamplerState_AddressU               8213B450  size 5 = table
+D3DDevice_GetSamplerState_AddressV               8213B4A0  size 5 = table
+D3DDevice_GetSamplerState_AddressW               8213B4F0  size 5 = table
+D3DDevice_GetSamplerState_BorderColor            8213B3F8  size 7 = table
+D3DDevice_GetSamplerState_MagFilter              8213AF10  size 13 = table
+D3DDevice_GetSamplerState_MinFilter              8213AD68  size 13 = table
+D3DDevice_GetSamplerState_MipFilter              8213B028  size 5 = table
+D3DDevice_GetSamplerState_MipMapLodBias          8213B268  size 16 = table
+D3DDevice_GetSamplerState_MaxMipLevel            8213B318  size 3 = table
+D3DDevice_GetSamplerState_MaxAnisotropy          8213B150  size 3 = table
+D3DDevice_GetSamplerState_MagFilterZ             8213AFD8  size 4 = table
+D3DDevice_GetSamplerState_MinFilterZ             8213AE38  size 4 = table
+D3DDevice_GetSamplerState_SeparateZFilterEnable  8213B0D8  size 4 = table
+D3DDevice_GetSamplerState_MinMipLevel            8213B398  size 3 = table
+D3DDevice_GetSamplerState_TrilinearThreshold     8213B548  size 5 = table
+D3DDevice_GetSamplerState_AnisotropyBias         8213B1C0  size 17 = table
+D3DDevice_GetSamplerState_HGradientExpBias       8213B5A0  size 6 = table
+D3DDevice_GetSamplerState_VGradientExpBias       8213B5F8  size 5 = table
+D3DDevice_GetSamplerState_WhiteBorderColorW      8213B650  size 5 = table
+D3DDevice_GetSamplerState_PointBorderEnable      8213B6B0  size 6 = table
+raw:824DB550                                     82136578  D3DResource_AddRef (the base's raw form, A/B 717)
+raw:824DB5C8                                     821365F0  D3DResource_Release (the base's raw form, A/B 717)
+D3DDevice_SetPWLGamma                            8213BBA0  hand: the second gamma setter InitializePresentationParameters calls (N&B's order); 52 insns (table 49); ResetAllState - 0xD0
+D3DDevice_GetStreamSource                        8213B930  hand: directly after SetStreamSource; reads the stream slots (lwzx) and writes the three out pointers

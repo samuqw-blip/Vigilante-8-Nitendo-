@@ -29,7 +29,9 @@ extern "C" char *fake_heap_end;  // libnx: the end of the malloc heap (the SDK's
 #include "renut_engine/gpu/log.h"
 #include "renut_engine/gpu/banjo_renut_record.h"  // banjo-nx (package 28b)
 
-REXCVAR_DEFINE_STRING(renut_gpu_backend, "d3d12", "Nuts&Bolts/Graphics",
+// vigilante8-nx (2026-12-19): vulkan by default. This build's DXC has no dxil.dll, so the shader cache carries
+// SPIR-V only (cmake/banjo_renut_gpu.cmake, VIGILANTE8_XENOS_RECOMP_DXIL): on d3d12 every draw lacked a host shader.
+REXCVAR_DEFINE_STRING(renut_gpu_backend, "vulkan", "Nuts&Bolts/Graphics",
                       "Renderer backend: d3d12 or vulkan. Takes effect after a restart. "
                       "Non-Windows builds always use vulkan. banjo-nx: deko3d on the Switch, plume's deko3d "
                       "back end (docs/deko3d-renderer.md); elsewhere it means vulkan.")
