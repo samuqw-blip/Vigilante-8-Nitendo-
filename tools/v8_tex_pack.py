@@ -35,11 +35,26 @@ def kind(header):
     return None
 
 
+def resize(img, size):
+    """Pillow resizes RGBA premultiplied: the colour under alpha 0 comes out black, which a texture whose alpha is a
+    mask (normal maps' height, snow blends) shows. Colour and alpha apart."""
+    if img.mode != 'RGBA':
+        return img.resize(size, Image.LANCZOS)
+    out = img.convert('RGB').resize(size, Image.LANCZOS)
+    out.putalpha(img.getchannel('A').resize(size, Image.LANCZOS))
+    return out
+
+
 def encode(img, k):
     if k == 'L8':
         return img.convert('L').tobytes()
     b = io.BytesIO()
-    img.convert('RGBA').save(b, 'DDS', pixel_format=k)
+    img = img.convert('RGBA')
+    if k == 'DXT1':
+        # DXT1's alpha is one bit (punch-through); Pillow's encoder keeps far more than half-covered pixels, and an
+        # upscaler's soft edges then came out as dark opaque blots around foliage. Cut at half, as the format does.
+        img.putalpha(img.getchannel('A').point(lambda v: 255 if v >= 128 else 0))
+    img.save(b, 'DDS', pixel_format=k)
     return b.getvalue()[128:]
 
 
@@ -64,13 +79,13 @@ def build(dump, images, pack, hashes, factor=2):
         ow = int.from_bytes(header[16:20], 'little')
         scale = min(1.0, MAX_SIDE / max(w, h_), ow * factor / w)
         if scale < 1:
-            img = img.resize((int(w * scale), int(h_ * scale)), Image.LANCZOS)
+            img = resize(img, (int(w * scale), int(h_ * scale)))
             w, h_ = img.size
         w, h_ = max(4, w // 4 * 4), max(4, h_ // 4 * 4)   # whole 4x4 blocks
-        img = img.resize((w, h_), Image.LANCZOS) if img.size != (w, h_) else img
+        img = resize(img, (w, h_)) if img.size != (w, h_) else img
         data, lw, lh, mips = [], w, h_, 0
         while mips < MAX_MIPS:
-            level = img if (lw, lh) == (w, h_) else img.resize((lw, lh), Image.LANCZOS)
+            level = img if (lw, lh) == (w, h_) else resize(img, (lw, lh))
             data.append(encode(level, k))
             mips += 1
             if lw == 1 and lh == 1:
