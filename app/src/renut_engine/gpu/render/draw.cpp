@@ -110,6 +110,7 @@ extern "C" char *fake_heap_end;  // libnx: the end of the malloc heap
 #include <rex/filesystem.h>  // port 794: GetExecutableFolder (the draw census beside the NRO)
 namespace renut::gpu {  // vigilante8-nx (2026-12-19): d3d/hooks/v8_fov.cpp
 float V8FovScale();
+float V8RadarScale();
 void V8FovNoteShadowPass();
 bool V8FovProbeActive();
 void V8FovProbe(const float (*c)[4], uint32_t target_width, uint32_t target_height);
@@ -4888,10 +4889,16 @@ ViewportState ComputeViewport(const GuestDevice &device, const Targets &t) {
   const uint32_t gw = t.guest_width ? t.guest_width : t.width, gh = t.guest_height ? t.guest_height : t.height;
   if (gw == gh && gw >= 1024)
     V8FovNoteShadowPass();
-  if (!vs.screen_space) {
-    const float vw = vs.guest_size[0], vh = vs.guest_size[1];
-    if (vw >= 640.0f && vh > 0.0f && std::fabs(vw / vh - 16.0f / 9.0f) < 0.08f)
+  const float vw = vs.guest_size[0], vh = vs.guest_size[1];
+  if (vw >= 640.0f && vh > 0.0f && std::fabs(vw / vh - 16.0f / 9.0f) < 0.08f) {
+    if (!vs.screen_space)
       vs.fov_scale[0] = V8FovScale();
+    // The radar's size (g_HudRadar): its centre in clip space, measured on the game's 16:9 HUD.
+    if (const float radar = V8RadarScale(); radar != 0.0f) {
+      vs.fov_scale[1] = radar;
+      vs.fov_scale[2] = -0.645f;
+      vs.fov_scale[3] = -0.572f;
+    }
   }
   return vs;
 }
@@ -21859,7 +21866,7 @@ bool TileTwinPrepareLocked(const GuestDevice &device, const DrawCall &call, cons
       std::memcmp(viewport.screen_scale, vb.screen_scale, sizeof(vb.screen_scale)) != 0 ||
       std::memcmp(viewport.screen_offset, vb.screen_offset, sizeof(vb.screen_offset)) != 0 ||
       std::memcmp(viewport.depth_remap, vb.depth_remap, sizeof(vb.depth_remap)) != 0 ||
-      viewport.fov_scale[0] != vb.fov_scale[0])
+      viewport.fov_scale[0] != vb.fov_scale[0] || viewport.fov_scale[1] != vb.fov_scale[1])
     return refuse(8, 0);
   const plume::RenderRect &sa = viewport.scissor, &sb = vb.scissor;
   if (sa.left != sb.left || sa.right != sb.right || sa.bottom != sb.top || sa.top >= sa.bottom ||

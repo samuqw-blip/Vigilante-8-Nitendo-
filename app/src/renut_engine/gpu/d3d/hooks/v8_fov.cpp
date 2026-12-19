@@ -35,6 +35,8 @@
 REXCVAR_DEFINE_INT32(v8_fov, 90, "Vigilante8",
                      "Horizontal field of view in degrees (16:9), 90 to 105. 90: the game's own (measured: its camera "
                      "has 90 horizontal, 58.7 vertical); more shows more around the car. Live.");
+REXCVAR_DEFINE_INT32(v8_radar, 100, "Vigilante8",
+                     "The radar's (the HUD's map, bottom left) size in percent, 60 to 100. 100: the game's own. Live.");
 REXCVAR_DEFINE_INT32(v8_fov_scan, 0, "Vigilante8",
                      "Diagnostic: scan the guest's memory this many seconds after start for the camera's perspective "
                      "matrix and the angle it came from, logged as [v8] fov. 0: off");
@@ -229,6 +231,15 @@ float V8FovScale() {
     cached_fov = fov;
   }
   return cached;
+}
+
+// vigilante8-nx (2026-12-19): g_HudRadar's scale (render/draw.cpp ComputeViewport): v8_radar / 100 in gameplay, 0 (none)
+// at 100 or in the menus.
+float V8RadarScale() {
+  if (g_frame.load(std::memory_order_relaxed) - g_shadow_frame.load(std::memory_order_relaxed) > 3)
+    return 0.0f;
+  const int pct = std::clamp(int(REXCVAR_GET(v8_radar)), 40, 100);
+  return pct == 100 ? 0.0f : pct / 100.0f;
 }
 
 }  // namespace renut::gpu

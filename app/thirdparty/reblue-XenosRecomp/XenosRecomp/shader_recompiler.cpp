@@ -4367,6 +4367,10 @@ void ShaderRecompiler::recompile(const uint8_t* shaderData, const std::string_vi
                         // vigilante8-nx (2026-12-19): the field of view setting (g_FovScale, shader_common.h): a perspective
                         // vertex's (w != 1; the HUD's are 1) clip x and y scaled about the view's centre, after the clip plane.
                         out += "\telse if (g_FovScale != 0.0 && oPos.w != 1.0)\n\t\toPos.xy *= 1.0 + g_FovScale;\n";
+                        // vigilante8-nx (2026-12-19): the radar's size (g_HudRadar): a HUD vertex (w 1) in the radar's box
+                        // (half 0.17 x 0.30 of clip space about its centre, a margin around the game's) toward the centre.
+                        out += "\tif (g_HudRadar.x != 0.0 && oPos.w == 1.0 && all(abs(oPos.xy - g_HudRadar.yz) <= float2(0.17, 0.30)))\n"
+                               "\t\toPos.xy = g_HudRadar.yz + (oPos.xy - g_HudRadar.yz) * g_HudRadar.x;\n";
                         // sasrt-nx (2026-10-20): a backwards depth range done in the shader (g_DepthRemap, shader_common.h): the
                         // host viewport spans 0-1 and z * x + w * y is the guest's depth.
                         out += "\tif (g_DepthRemap.x != 0.0)\n\t\toPos.z = oPos.z * g_DepthRemap.x + oPos.w * g_DepthRemap.y;\n";

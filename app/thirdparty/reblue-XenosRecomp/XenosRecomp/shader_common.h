@@ -301,6 +301,9 @@ struct RenutUboShared { uint4 v[RENUT_SHARED_VECTORS]; };
 #define g_DepthRemap               RENUT_SHARED_FLOAT2(1504)
 // 1552 (vigilante8-nx, 2026-12-19): the field of view setting: a perspective vertex's clip x and y times 1 + this (0: none).
 #define g_FovScale                 RENUT_SHARED_FLOAT(1552)
+// 1556 (vigilante8-nx, 2026-12-19): the radar's size setting: x the scale (0: none), yz the radar's centre in clip space;
+// a HUD vertex (w 1) within the radar's box is moved toward that centre.
+#define g_HudRadar                 float3(RENUT_SHARED_FLOAT(1556), RENUT_SHARED_FLOAT(1560), RENUT_SHARED_FLOAT(1564))
 // 1336: host pixels per guest pixel on each axis (the render targets are that multiple of their
 // guest size; g_ViewportSize and the screen-space values are in guest pixels).
 #define g_ResolutionScale          RENUT_SHARED_FLOAT(1336)

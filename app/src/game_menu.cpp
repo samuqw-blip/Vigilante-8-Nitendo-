@@ -687,6 +687,18 @@ std::vector<Setting> MakeSettings(const std::string& file) {
     x.always_in_file = false;
     s.push_back(std::move(x));
   }
+  // vigilante8-nx (2026-12-19, the user: "o mapinha ... Aquele mapa tipo GPS ... Tinha que diminuir pouca coisinha"): the
+  // radar's size (v8_radar, gpu/d3d/hooks/v8_fov.cpp), live. 100 is the game's own.
+  if (rex::cvar::GetFlagInfo("v8_radar")) {
+    Setting x;
+    x.label = "Radar";
+    x.key = "v8_radar";
+    x.help = "Tamanho do radar (mapa do HUD) / the radar's size. 100%: o do jogo original / the game's own.";
+    x.choices = {C("100%", "100%", "100"), C("90%", "90%", "90"), C("80%", "80%", "80"), C("70%", "70%", "70")};
+    x.default_choice = 0;
+    x.always_in_file = false;
+    s.push_back(std::move(x));
+  }
   // blur-nx (2026-11-18, the user: "make 4 core mode an option ... on by default and a warning that it is highly
   // reccomended to be left on").
   add(T_FOURCORE, "four_core_mode", true, on_off(), 0, Tr(H_FOURCORE));
