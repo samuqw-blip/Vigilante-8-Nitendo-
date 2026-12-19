@@ -459,6 +459,17 @@ void BuildDeclarationLayout(VertexDeclarationRecord &declaration) {
 const VertexDeclarationRecord *ShaderFetchDeclarationLocked(ShaderRecord &vs) {
   if (vs.fetch_declaration_built)
     return vs.fetch_declaration.get();
+  // vigilante8-nx (2026-12-19): starting a mission crashed here (an access violation reading vs.entry), a record whose
+  // memory no longer holds a vertex shader (its entry pointer garbage). Checked before anything is written to it: the
+  // kind, and the entry the cache gives for its hash. A bad one is logged (the first 16) and its draw goes without the
+  // shader's own declaration instead of the game ending.
+  if (vs.kind != RecordKind::VertexShader || (vs.entry && vs.entry != FindShaderEntry(vs.hash))) [[unlikely]] {
+    static std::atomic<u32> bad{0};
+    if (bad.fetch_add(1, std::memory_order_relaxed) < 16)
+      RGPU_WARN("[v8] vertex shader record {} (va {:08X}, kind {}, hash {:016X}) is not a live shader: its fetch "
+                "declaration skipped", static_cast<const void *>(&vs), vs.self_va, u32(vs.kind), vs.hash);
+    return nullptr;
+  }
   vs.fetch_declaration_built = true;
   if (!vs.entry || !vs.entry->vertexInputCount)
     return nullptr;

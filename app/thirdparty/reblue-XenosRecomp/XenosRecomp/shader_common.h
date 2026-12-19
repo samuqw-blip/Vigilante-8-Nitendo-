@@ -146,6 +146,51 @@
 #error "RENUT_VERTEX_INPUTS_COLORS shares its locations with MORPH, POSITION5_7, NORMAL2 and POSITION5_6"
 #endif
 
+// vigilante8-nx (2026-12-19): Vigilante 8: Arcade's own table (on by default in this port). A census of its 112 vertex
+// shaders (the image's and the PC runs' captures): POSITION0-15 (7 vehicle shaders read all sixteen), NORMAL0,
+// TANGENT0-1, TEXCOORD0-9 and COLOR0, 30 in all. With the table below POSITION5-15 had no row, DXC refused those 4
+// shaders ("partial explicit stage input location assignment") and the game crashed starting a mission (the draw found
+// no host shader). This table holds the 30 plus BINORMAL0 and COLOR1 (32, the hardware's limit); BLENDWEIGHT0,
+// BLENDINDICES0 and TEXCOORD10, which no shader of the game reads, are left out. Translator and host alike: every
+// shader package (PC and Switch) is made again after a change here.
+#ifndef RENUT_VERTEX_INPUTS_V8
+#define RENUT_VERTEX_INPUTS_V8 1
+#endif
+#if RENUT_VERTEX_INPUTS_V8
+#define RENUT_VERTEX_INPUT_LOCATIONS(X) \
+    X(Position,  0,  0) \
+    X(Position,  1,  1) \
+    X(Position,  2,  2) \
+    X(Position,  3,  3) \
+    X(Position,  4,  4) \
+    X(Normal,    0,  5) \
+    X(Tangent,   0,  6) \
+    X(Tangent,   1,  7) \
+    X(TexCoord,  0,  8) \
+    X(TexCoord,  1,  9) \
+    X(TexCoord,  2, 10) \
+    X(TexCoord,  3, 11) \
+    X(TexCoord,  4, 12) \
+    X(TexCoord,  5, 13) \
+    X(TexCoord,  6, 14) \
+    X(TexCoord,  7, 15) \
+    X(TexCoord,  8, 16) \
+    X(TexCoord,  9, 17) \
+    X(Color,     0, 18) \
+    X(Position,  5, 19) \
+    X(Position,  6, 20) \
+    X(Position,  7, 21) \
+    X(Position,  8, 22) \
+    X(Position,  9, 23) \
+    X(Position, 10, 24) \
+    X(Position, 11, 25) \
+    X(Position, 12, 26) \
+    X(Position, 13, 27) \
+    X(Position, 14, 28) \
+    X(Position, 15, 29) \
+    X(Binormal,  0, 30) \
+    X(Color,     1, 31)
+#else
 // SPIR-V vertex input locations for reNut, shared with its host input-layout
 // builder. Covers every vertex element N&B's shaders declare. Like reblue's
 // above, only a define: the recompiler reads it under RENUT_RECOMP.
@@ -179,6 +224,7 @@
     RENUT_VERTEX_INPUT_NORMAL2_ROW(X) \
     RENUT_VERTEX_INPUTS_POSITION5_6_ROWS(X) \
     RENUT_VERTEX_INPUT_PSIZE_ROWS(X)
+#endif  // RENUT_VERTEX_INPUTS_V8
 
 // SPEC_CONSTANTS_ONLY keeps the HLSL below out of host C++ TUs, which IntelliSense would otherwise parse.
 #if (!defined(__cplusplus) || defined(__INTELLISENSE__)) && !defined(SHADER_COMMON_SPEC_CONSTANTS_ONLY)
