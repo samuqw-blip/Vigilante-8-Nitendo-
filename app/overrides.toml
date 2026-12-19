@@ -1,0 +1,35 @@
+# vigilante8-nx: per-function overrides (callbacks built in code, share_registers, ...), each with its evidence.
+# Katamari's were removed (that game's addresses); tools/built_ptr_scan.py lists this game's after each codegen.
+[functions]
+# tools/built_ptr_scan.py after the first codegen (2026-12-19): 3 code addresses built in code (lis + addi) that no
+# translated function started at; each read with tools/ppc_dis.py:
+"0x820CC2C8" = { }  # 1 instruction (b 0x82126610), built at 0x820CCB78 and stored to +12 of an object (stw r11,12(r31)); its neighbour 0x820CC2D0 is built beside it
+"0x820F0B90" = { }  # 1 instruction (b 0x820F03C0), built at 0x820F5F3C and stored to +12 of an object (stw r11,12(r31))
+"0x8232E260" = { }  # 1 instruction (blr), built at 0x8232D550 and passed in r3 to sub_823116E0 (a callback registration)
+
+# Code pointers into unclaimed gaps, stored in data (vtables, callback tables) or built in code (lis/addi:
+# callbacks passed at run time), accepted by tools/pointer_fixpoint.py pass 1: the scratch listing fits
+# in the gap (or continues only into a registered function it branches to: "then the registered tail"),
+# ends in a terminator and reads no register that is undefined at a function entry. The comment says
+# where the pointer is stored ("pointer at") or built ("built at", inside the code range).
+"0x821664F0" = { }  # 29 in the gap, then the registered tail sub_82166564, pointer at 0x82039FE0
+"0x8216B558" = { }  # 2 instructions, pointer at 0x8203A10C (+4 more)
+"0x8216BEA8" = { }  # 6 instructions, pointer at 0x8203A1A0
+"0x8216F518" = { }  # 9 in the gap, then the registered tail sub_8216F53C, pointer at 0x8203A018 (+4 more)
+"0x8216F560" = { }  # 7 in the gap, then the registered tail sub_8216F57C, pointer at 0x8203A00C (+4 more)
+"0x82173E30" = { }  # 2 instructions, pointer at 0x8203B1F0
+"0x82173E68" = { }  # 2 instructions, pointer at 0x8203B200
+"0x82174EC8" = { }  # 2 instructions, pointer at 0x8203B1E0 (+1 more)
+"0x82176128" = { }  # 2 instructions, pointer at 0x8203B2F0
+"0x82176138" = { }  # 2 instructions, pointer at 0x8203B2C0
+"0x82176140" = { }  # 2 instructions, pointer at 0x8203B1D4 (+1 more)
+"0x82176148" = { }  # 2 instructions, pointer at 0x8203B2F8
+"0x82176170" = { }  # 2 instructions, pointer at 0x8203B2C4
+"0x82176178" = { }  # 2 instructions, pointer at 0x8203B308
+"0x82176190" = { }  # 2 instructions, pointer at 0x8203B1F4 (+1 more)
+"0x821C6470" = { }  # 2 instructions, pointer at 0x82041AA8
+# First PC boot (2026-12-19): "[FATAL] Call to invalid or unregistered function at guest address 0x821A17D0", called
+# through a vtable (lwz r11,0(r31); lwz r11,0(r11); mtctr; bctrl at 0x821A1888). tools/wide_pointer_scan.py: GAP PAD,
+# stored in data at 0x8203CD70. 5 instructions (mr r3,r4; lis/ori r4,0x4E574D20; li r5,0; b 0x8232EBC4, a kernel import
+# thunk). tools/pointer_fixpoint.py rejected it (its tail branch lands in the import thunk area, not a function).
+"0x821A17D0" = { }

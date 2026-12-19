@@ -1,0 +1,6 @@
+# vigilante8-nx: named functions and function boundaries of Vigilante 8: Arcade (docs/vigilante8-notes.md).
+[functions]
+# First codegen (2026-12-19): one "target not in any function", reached only by a tail jump from a thunk
+# (tools/ppc_dis.py): 0x82173508 from 0x82173E3C (`addi r3,r3,-4; b 0x82173508`): `addi r3,r3,4; b 0x8216CD78`
+# (an adjustor thunk's body after its neighbour 0x82173500, the same shape tail-calling sub_8216CC80; N+'s case).
+"0x82173508" = { }

@@ -1,0 +1,3 @@
+# The runtime's busy variables by who uses them (tools/hot_data.py, game-code idea 259): the linker script puts each group
+# together (tools/hot_data_ld.py). Names a build does not have are ignored.
+# vigilante8-nx (2026-12-19): Katamari's entries removed (that game's addresses); empty until Vigilante 8's own profile.

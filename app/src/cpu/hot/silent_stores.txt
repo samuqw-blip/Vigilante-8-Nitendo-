@@ -1,0 +1,2 @@
+# Stores that mostly find their value in place (tools/silent_stores.py), from a cache census of this game.
+# vigilante8-nx (2026-12-19): Katamari's entries removed (that game's addresses); empty until Vigilante 8's own profile.
