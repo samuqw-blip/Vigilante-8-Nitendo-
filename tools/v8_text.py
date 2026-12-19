@@ -7,11 +7,12 @@ whose pointer is relocated and names a Latin-1 string ending in 0; two records a
 (its entries are not in the relocation table; they are listed here by their own location).
 
   dump  IBZ OUT.tsv          one line per string pointer: LOCATION<TAB>text (newline as \\n, control bytes as \\xNN)
-  build IBZ TRANS.tsv OUT [--til]
+  build IBZ TRANS.tsv OUT [--til | --sem-fonte]
                              TRANS: LOCATION<spaces or tab>new text, or LOCATION @old@new (a part replaced: the credits
                              keep their names); each new text is appended at the block's end and its pointer moved there
-                             (the old string stays, unused), so nothing else moves. Without --til, ã/õ become a/o (the
-                             game's font has no glyph for them).
+                             (the old string stays, unused), so nothing else moves. The game's font has no ã/õ: by default
+                             they are written as ä/ö (Ä/Ö), whose glyphs tools/v8_font_tilde.py redraws with a tilde
+                             (play with that texture pack); --sem-fonte writes a/o instead (no pack), --til writes them as is.
 
 The game's text never goes into Git: dump writes to a folder outside it; TRANS holds only our own text.
 """
@@ -97,7 +98,12 @@ def main():
             new[r] = cur.replace(old, rep)
         else:
             new[r] = text
-    tilde = {} if '--til' in sys.argv else str.maketrans('ãõÃÕ', 'aoAO')  # the font has no ã/õ yet
+    if '--til' in sys.argv:
+        tilde = {}
+    elif '--sem-fonte' in sys.argv:
+        tilde = str.maketrans('ãõÃÕ', 'aoAO')
+    else:
+        tilde = str.maketrans('ãõÃÕ', 'äöÄÖ')  # drawn as ã/õ by the v8_font_tilde.py pack
     done = 0
     for r, text in new.items():
         while len(b) % 4:

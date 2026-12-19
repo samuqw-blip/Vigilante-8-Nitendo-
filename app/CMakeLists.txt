@@ -554,6 +554,7 @@ set(RENUT_SOURCES
     src/blur_small_alloc.cpp  # blur-nx (2026-11-17, #220; port 151): small C++ allocations per thread (Switch; 32 MB)
     # katamari-nx (2026-10-31): DLC packages in the "dlc" folder next to the NRO installed at start (reNut upstream's).
     src/renut_engine/dlc_install.cpp
+    src/renut_engine/texture_tools.cpp  # vigilante8-nx (2026-12-19): texture dump / replacement, from SetTexture's hook
     src/renut_engine/guest_fibers.cpp  # port 526 (lp3-nx): the XDK's SwitchToFiber as host fibers (guest_fibers_host, off)
 	src/renut_engine/FPS.cpp
     # CPU/GPU profiler ported from UnleashedRecomp-NX (see src/profiler/profiler.h).

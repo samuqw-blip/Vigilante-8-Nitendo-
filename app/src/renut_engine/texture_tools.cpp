@@ -733,8 +733,20 @@ void handleTexture(uint32_t pTexture)
 
 	const FormatMapping* mapping = findMappingByFormat(format);
 	if (!mapping) {
-		RNUT_WARN("texture: {}x{} format {} has no DDS equivalent - skipped",
-			fetch.size_2d.width + 1, fetch.size_2d.height + 1, formatInfo->name);
+		// vigilante8-nx (2026-12-19): once per format and size; it was every bind (render targets are bound each
+		// frame), 6000 lines a minute that rotated the log away.
+		static std::unordered_set<uint64_t> warned;
+		const uint64_t key = (uint64_t(uint32_t(format)) << 32) | (uint64_t(fetch.size_2d.width) << 16) |
+			fetch.size_2d.height;
+		bool first;
+		{
+			std::lock_guard<std::mutex> lock(g_mutex);
+			first = warned.insert(key).second;
+		}
+		if (first) {
+			RNUT_WARN("texture: {}x{} format {} has no DDS equivalent - skipped",
+				fetch.size_2d.width + 1, fetch.size_2d.height + 1, formatInfo->name);
+		}
 		return;
 	}
 
@@ -917,6 +929,13 @@ void handleTexture(uint32_t pTexture)
 }
 
 }  // namespace
+
+// vigilante8-nx (2026-12-19): called from D3DDevice_SetTexture_hook (d3d/hooks/state.cpp), the bound hook of the
+// game's SetTexture: dumping (dump_textures) and replacement (replace_textures, texture_packs) for the PC remaster.
+void textureTools_Handle(uint32_t pTexture)
+{
+	handleTexture(pTexture);
+}
 
 void textureTools_SetTexture_hook(PPCRegister& r5)
 {

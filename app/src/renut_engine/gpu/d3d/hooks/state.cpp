@@ -63,6 +63,7 @@ REXCVAR_DEFINE_BOOL(dmc_end_vertices_flush, true, "Banjo/Enhancements",
 
 using namespace renut::gpu;
 
+void textureTools_Handle(uint32_t pTexture);  // vigilante8-nx (2026-12-19): texture_tools.cpp (dump / replacement)
 namespace {
 
 // Whether this call is in katamari_diag_viewport_log_s's window (game thread only): from that second for 15 s, calls
@@ -287,6 +288,7 @@ void D3DDevice_EndIndexedVertices_hook(u32 device) {
 //     UINT64 PendingMask3) [0x821FE558]; the mask is the sampler's fetch
 // constant bit, which the port derives from Sampler.
 void D3DDevice_SetTexture_hook(u32 device, u32 sampler, u32 texture) {
+  textureTools_Handle(texture);  // vigilante8-nx (2026-12-19): off unless dump_textures or replace_textures
   namespace h50 = ::ssasr::host50;
   if (h50::CensusOn()) [[unlikely]] {  // ssasr-nx (2026-11-26, batch 4 #50, #8): its time, and whether it changed anything
     const native::Device d = native::DeviceAt(device);
